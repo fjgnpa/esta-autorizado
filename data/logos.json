@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-11-26",
+ "updated": "2026-11-30",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -3005,6 +3005,46 @@
    "color": "#577d9f",
    "status": "ok"
   },
+  "meine-volksbank-raiffeisenbank-eg": {
+   "domain": "vb-rb.de",
+   "from": "registro ESMA (web)",
+   "logo": "vb-rb-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#5b7fa1",
+   "status": "ok"
+  },
+  "volksbank-vechta-eg": {
+   "domain": "vbvechta.de",
+   "from": "registro ESMA (web)",
+   "logo": "vbvechta-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "volksbank-plochingen-eg": {
+   "domain": "volksbank-plochingen.de",
+   "from": "registro ESMA (web)",
+   "logo": "volksbank-plochingen-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "vr-bank-ismaning-hallbergmoos-neufahrn-eg": {
+   "domain": "vrbank-ihn.de",
+   "from": "registro ESMA (web)",
+   "logo": "vrbank-ihn-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#435477",
+   "status": "ok"
+  },
   "penning-financial-services-aps": {
    "domain": "penning.io",
    "from": "registro ESMA (web)",
@@ -3273,6 +3313,16 @@
    "lowres": false,
    "light": true,
    "color": "#7095dc",
+   "status": "ok"
+  },
+  "venga-europe-s-l": {
+   "domain": "venga.com",
+   "from": "registro ESMA (web)",
+   "logo": "venga-com.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#ff6000",
    "status": "ok"
   },
   "coinmotion-oy": {
@@ -4995,6 +5045,16 @@
    "color": "#122877",
    "status": "ok"
   },
+  "altery-connect-eu-b-v": {
+   "domain": "altery.com",
+   "from": "registro ESMA (web)",
+   "logo": "altery-com.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#f95312",
+   "status": "ok"
+  },
   "ak-jensen-norway-as": {
    "domain": "akj.com",
    "from": "registro ESMA (web)",
@@ -5397,6 +5457,28 @@
    ],
    "mode": "pad",
    "color": "#22c5eb",
+   "light": false,
+   "lowres": false
+  },
+  "altery.com": {
+   "domain": "altery.com",
+   "checked": "2026-11-30",
+   "home": "https://altery.com/",
+   "ids": [
+    "Money that moves like you do - Altery",
+    "Altery",
+    "Money that moves like you do - Altery"
+   ],
+   "status": "ok",
+   "file": "altery-com.png",
+   "src": "manifest",
+   "url": "https://altery.com/static/assets/v2/favicons/android-chrome-512x512.3e8153ed473b.png",
+   "orig": [
+    512,
+    512
+   ],
+   "mode": "full",
+   "color": "#f95312",
    "light": false,
    "lowres": false
   },
@@ -12765,6 +12847,27 @@
    "light": true,
    "lowres": false
   },
+  "vb-rb.de": {
+   "domain": "vb-rb.de",
+   "checked": "2026-11-30",
+   "home": "https://www.vb-rb.de/",
+   "ids": [
+    "#desismeiBank - meine Volksbank Raiffeisenbank",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "vb-rb-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/logo-vr-kundenportal-500px-app",
+   "orig": [
+    500,
+    500
+   ],
+   "mode": "full",
+   "color": "#5b7fa1",
+   "light": true,
+   "lowres": false
+  },
   "vb-sauerland.de": {
    "domain": "vb-sauerland.de",
    "checked": "2026-11-16",
@@ -12848,6 +12951,45 @@
    "mode": "full",
    "color": "#4f789d",
    "light": true,
+   "lowres": false
+  },
+  "vbvechta.de": {
+   "domain": "vbvechta.de",
+   "checked": "2026-11-30",
+   "home": "https://www.vbvechta.de/",
+   "ids": [
+    "Startseite Ihrer Volksbank Vechta eG - Volksbank Vechta eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "vbvechta-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/apple-touch-icon-144x144-2",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
+  "venga.com": {
+   "domain": "venga.com",
+   "checked": "2026-11-30",
+   "home": "https://venga.com/es/",
+   "ids": [],
+   "status": "ok",
+   "file": "venga-com.png",
+   "src": "google-s2",
+   "url": "https://www.google.com/s2/favicons?domain=venga.com&sz=256",
+   "orig": [
+    180,
+    180
+   ],
+   "mode": "pad",
+   "color": "#ff6000",
+   "light": false,
    "lowres": false
   },
   "vereinigte-vrbk.de": {
@@ -13122,6 +13264,27 @@
    ],
    "status": "ok",
    "file": "volksbank-niederrhein-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/favicon-9",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
+  "volksbank-plochingen.de": {
+   "domain": "volksbank-plochingen.de",
+   "checked": "2026-11-30",
+   "home": "https://www.volksbank-plochingen.de/",
+   "ids": [
+    "Startseite - Volksbank Plochingen eG",
+    "Startseite"
+   ],
+   "status": "ok",
+   "file": "volksbank-plochingen-de.png",
    "src": "icon",
    "url": "https://atruvia.scene7.com/is/image/atruvia/favicon-9",
    "orig": [
@@ -13437,6 +13600,27 @@
    "mode": "full",
    "color": "#587195",
    "light": true,
+   "lowres": false
+  },
+  "vrbank-ihn.de": {
+   "domain": "vrbank-ihn.de",
+   "checked": "2026-11-30",
+   "home": "https://www.vrbank-ihn.de/",
+   "ids": [
+    "Startseite Ihrer VR-Bank Ismaning Hallbergmoos Neufahrn eG - VR-Bank Ismaning Hallbergmoos Neufahrn eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "vrbank-ihn-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/Logo_VR_Favicon_Mobile",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#435477",
+   "light": false,
    "lowres": false
   },
   "vrbank-lahndill.de": {
