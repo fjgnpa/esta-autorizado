@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-11-30",
+ "updated": "2026-12-04",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -1343,6 +1343,16 @@
    "lowres": true,
    "light": false,
    "color": "#357b4c",
+   "status": "ok"
+  },
+  "bifinance-eood": {
+   "domain": "blockforia.com",
+   "from": "registro ESMA (web)",
+   "logo": "blockforia-com.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#6d2acb",
    "status": "ok"
   },
   "etoro-europe-ltd": {
@@ -3045,6 +3055,36 @@
    "color": "#435477",
    "status": "ok"
   },
+  "raiffeisenbank-schwabmnchen-stauden-eg": {
+   "domain": "raiba-smue-stauden.de",
+   "from": "registro ESMA (web)",
+   "logo": "raiba-smue-stauden-de.png",
+   "mode": "full",
+   "lowres": true,
+   "light": true,
+   "color": "#497597",
+   "status": "ok"
+  },
+  "volksbank-mckmhl-eg": {
+   "domain": "voba-moeckmuehl.de",
+   "from": "registro ESMA (web)",
+   "logo": "voba-moeckmuehl-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "volksbank-raiffeisenbank-nordoberpfalz-eg": {
+   "domain": "vr-nordoberpfalz.de",
+   "from": "registro ESMA (web)",
+   "logo": "vr-nordoberpfalz-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
   "penning-financial-services-aps": {
    "domain": "penning.io",
    "from": "registro ESMA (web)",
@@ -3113,6 +3153,16 @@
    "lowres": false,
    "light": false,
    "color": null,
+   "status": "ok"
+  },
+  "pluto-markets-fondsmglerselskab-a-s": {
+   "domain": "pluto.markets",
+   "from": "registro ESMA (web)",
+   "logo": "pluto-markets.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#0bad62",
    "status": "ok"
   },
   "lightyear-europe-as": {
@@ -3323,6 +3373,16 @@
    "lowres": false,
    "light": false,
    "color": "#ff6000",
+   "status": "ok"
+  },
+  "bit-base-s-l": {
+   "domain": "bitbase.es",
+   "from": "registro ESMA (web)",
+   "logo": "bitbase-es.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#f8b143",
    "status": "ok"
   },
   "coinmotion-oy": {
@@ -3733,6 +3793,16 @@
    "lowres": false,
    "light": false,
    "color": "#00195f",
+   "status": "ok"
+  },
+  "stackinsat-sas": {
+   "domain": "stackinsat.com",
+   "from": "registro ESMA (web)",
+   "logo": "stackinsat-com.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#4b628c",
    "status": "ok"
   },
   "bcash-societe-anonyme": {
@@ -4513,6 +4583,16 @@
    "lowres": true,
    "light": false,
    "color": "#fe2d00",
+   "status": "ok"
+  },
+  "depa-lv-sia": {
+   "domain": "depa.finance",
+   "from": "registro ESMA (web)",
+   "logo": "depa-finance.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": null,
    "status": "ok"
   },
   "okx-europe-limited": {
@@ -6037,6 +6117,27 @@
    "light": false,
    "lowres": false
   },
+  "bitbase.es": {
+   "domain": "bitbase.es",
+   "checked": "2026-12-04",
+   "home": "https://www.bitbase.es/",
+   "ids": [
+    "BitBase - Comprar Bitcoin ahora es más fácil que nunca",
+    "BitBase - Comprar Bitcoin ahora es más fácil que nunca"
+   ],
+   "status": "ok",
+   "file": "bitbase-es.png",
+   "src": "google-s2",
+   "url": "https://www.google.com/s2/favicons?domain=bitbase.es&sz=256",
+   "orig": [
+    256,
+    256
+   ],
+   "mode": "full",
+   "color": "#f8b143",
+   "light": true,
+   "lowres": false
+  },
   "bitcoin.de": {
    "domain": "bitcoin.de",
    "checked": "2026-10-17",
@@ -6538,6 +6639,28 @@
    ],
    "mode": "pad",
    "color": "#4a89e5",
+   "light": false,
+   "lowres": false
+  },
+  "blockforia.com": {
+   "domain": "blockforia.com",
+   "checked": "2026-12-04",
+   "home": "https://blockforia.com/",
+   "ids": [
+    "Secure Crypto Exchange: Empowering Your Digital Assets with Blockforia",
+    "Blockforia",
+    "Secure Crypto Exchange: Empowering Your Digital Assets with Blockforia"
+   ],
+   "status": "ok",
+   "file": "blockforia-com.png",
+   "src": "icon",
+   "url": "https://blockforia.com/wp-content/uploads/2023/08/favicon.png",
+   "orig": [
+    157,
+    157
+   ],
+   "mode": "pad",
+   "color": "#6d2acb",
    "light": false,
    "lowres": false
   },
@@ -7833,6 +7956,27 @@
    "url": "https://www.delubac.com/wp-content/uploads/2023/10/favicon-delubac-32x32-1.svg",
    "orig": "svg",
    "mode": "pad",
+   "color": null,
+   "light": false,
+   "lowres": false
+  },
+  "depa.finance": {
+   "domain": "depa.finance",
+   "checked": "2026-12-04",
+   "home": "https://depa.finance/",
+   "ids": [
+    "Depa — Accounting layer for fiat & stablecoins.",
+    "Depa — Accounting layer for fiat & stablecoins."
+   ],
+   "status": "ok",
+   "file": "depa-finance.png",
+   "src": "icon",
+   "url": "https://depa.finance/favicon.ico?favicon.2vob68tjqpejf.ico?dpl=dpl_5D36uALC1moNg1pfRZjJAg68KQwG",
+   "orig": [
+    256,
+    256
+   ],
+   "mode": "full",
    "color": null,
    "light": false,
    "lowres": false
@@ -11075,6 +11219,27 @@
    "light": false,
    "lowres": false
   },
+  "pluto.markets": {
+   "domain": "pluto.markets",
+   "checked": "2026-12-04",
+   "home": "https://pluto.markets/",
+   "ids": [
+    "Investeringsplatform | 6.000 aktier og ETF'er uden kurtage",
+    "Investeringsplatform | 6.000 aktier og ETF'er uden kurtage"
+   ],
+   "status": "ok",
+   "file": "pluto-markets.png",
+   "src": "apple-touch-icon",
+   "url": "https://framerusercontent.com/images/JPV8kWOsCsmA0xfp91i3vQpuo.png",
+   "orig": [
+    538,
+    538
+   ],
+   "mode": "full",
+   "color": "#0bad62",
+   "light": false,
+   "lowres": false
+  },
   "plutos.de": {
    "domain": "plutos.de",
    "checked": "2026-10-17",
@@ -11258,6 +11423,27 @@
    "light": true,
    "lowres": false
   },
+  "raiba-smue-stauden.de": {
+   "domain": "raiba-smue-stauden.de",
+   "checked": "2026-12-04",
+   "home": "https://www.raiba-smue-stauden.de/",
+   "ids": [
+    "Startseite Ihrer Raiffeisenbank Schwabmünchen-Stauden eG - Raiffeisenbank Schwabmünchen-Stauden eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "raiba-smue-stauden-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/Favicon-5",
+   "orig": [
+    32,
+    32
+   ],
+   "mode": "full",
+   "color": "#497597",
+   "light": true,
+   "lowres": true
+  },
   "rampnetwork.com": {
    "domain": "rampnetwork.com",
    "checked": "2026-10-17",
@@ -11426,8 +11612,8 @@
   },
   "rb-wila.de": {
    "domain": "rb-wila.de",
-   "checked": "2026-11-02",
-   "home": "https://www.rb-wila.de/startseite.html",
+   "checked": "2026-12-04",
+   "home": "https://www.rb-wila.de/",
    "ids": [
     "Startseite Ihrer Raiffeisenbank Wittelsbacher Land eG - Raiffeisenbank Wittelsbacher Land eG",
     "Füreinander da sein"
@@ -13098,6 +13284,27 @@
    "light": true,
    "lowres": false
   },
+  "voba-moeckmuehl.de": {
+   "domain": "voba-moeckmuehl.de",
+   "checked": "2026-12-04",
+   "home": "https://www.voba-moeckmuehl.de/",
+   "ids": [
+    "Startseite - Volksbank Möckmühl",
+    "Startseite"
+   ],
+   "status": "ok",
+   "file": "voba-moeckmuehl-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/favicon-9",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
   "voba-msw.de": {
    "domain": "voba-msw.de",
    "checked": "2026-11-16",
@@ -13509,14 +13716,35 @@
   },
   "vr-neuburg-rain.de": {
    "domain": "vr-neuburg-rain.de",
-   "checked": "2026-11-02",
-   "home": "https://www.vr-neuburg-rain.de/startseite.html",
+   "checked": "2026-12-04",
+   "home": "https://www.vr-neuburg-rain.de/",
    "ids": [
     "Startseite",
     "Startseite"
    ],
    "status": "monogram",
    "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
+  },
+  "vr-nordoberpfalz.de": {
+   "domain": "vr-nordoberpfalz.de",
+   "checked": "2026-12-04",
+   "home": "https://www.vr-nordoberpfalz.de/",
+   "ids": [
+    "Startseite Ihrer Volksbank Raiffeisenbank Nordoberpfalz eG - Volksbank Raiffeisenbank Nordoberpfalz eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "vr-nordoberpfalz-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/apple-touch-icon-144x144-2",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
   },
   "vr-rs.de": {
    "domain": "vr-rs.de",
