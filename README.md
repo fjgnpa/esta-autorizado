@@ -4,7 +4,7 @@ _Proyecto independiente; no es el registro oficial de ESMA ni de la CNMV. Antes 
 
 Buscador en español del registro MiCA de ESMA: comprueba si un exchange o plataforma cripto tiene licencia (Art. 59) o notificación (Art. 60) y si puede operar en España.
 
-Web: https://fjgnpa.github.io/esta-autorizado/
+Web: https://registromica.es/
 
 ## Uso
 - `python3 scripts/refresh.py` — descarga datos, **los valida** y solo entonces guarda la instantánea en `data/snapshots/`, clasifica y genera `site/`.
@@ -13,7 +13,7 @@ Web: https://fjgnpa.github.io/esta-autorizado/
 - `python3 scripts/refresh.py --offline` — regenera con los datos ya descargados (re-lee `data/sources/CASPS.csv`, incluida la base legal).
 - `python3 scripts/build_site.py` — solo regenera el HTML desde `data/build.json`.
 - Local: `python3 -m http.server 8765 -d site`
-- GitHub Actions (`.github/workflows/pages.yml`) refresca cada lunes y bajo demanda (opciones `offline` y `force`), y publica en GitHub Pages.
+- GitHub Actions (`.github/workflows/pages.yml`) refresca cada lunes y jueves, y bajo demanda (opciones `offline` y `force`), y publica en GitHub Pages.
   Permisos mínimos por job (build: solo lectura; commit: escritura de contenido; deploy: Pages), acciones fijadas por SHA (Dependabot las actualiza).
 
 ## Clasificación (resumen; detalle en metodologia.html)
@@ -25,7 +25,7 @@ Web: https://fjgnpa.github.io/esta-autorizado/
 - `data/slugs.json` fija la URL de cada ficha por LEI (o nombre legal): no cambia aunque cambie el orden del registro. Las sociedades que desaparecen conservan su ficha («ya no figura», `noindex`).
 
 ## Dominio
-- `data/config.json`: `useCustomDomain: false` → `siteBaseGithub` (github.io). Para pasar a `registromica.es` basta `useCustomDomain: true` (o la variable de repositorio `SITE_BASE`), **después** de configurar el dominio en Pages y el DNS. Canónicas, sitemap, robots.txt, OG y textos legales salen de esa base. `deploy/CNAME` no se usa todavía.
+- `data/config.json`: con `useCustomDomain` en true la web canónica es `siteBaseCustom` (https://registromica.es/). Con false sería `siteBaseGithub` (github.io). La variable de repositorio `SITE_BASE` tiene prioridad. Canónicas, sitemap, robots.txt, OG y textos legales salen de esa base. `build_site.py` copia `deploy/CNAME` a `site/CNAME` cuando el host de la base coincide con ese archivo.
 
 ## Logos e identidad visual
 - `python3 scripts/logos.py` — descarga una vez el icono oficial de cada dominio (portada: apple-touch-icon/icon/manifest; respaldo: favicon.ico, favicons de DuckDuckGo y Google), lo normaliza a PNG 128×128 en `site/assets/logos/` y guarda el mapa marca/ficha → dominio → logo en `data/logos.json`. Detecta iconos genéricos, vacíos, marcadores de posición o diminutos (<32 px) y deja monograma. Solo baja dominios nuevos (o fallidos hace >30 días; `--retry` fuerza, `--only=dominio,...` rehace). Lo llama `refresh.py` y nunca rompe el build.

@@ -509,10 +509,11 @@ met = f'''<div class="wrap narrow"><header class="ph"><p class="eyebrow">Metodol
 <section class="card"><h2>Logotipos</h2><p>Los logotipos se descargan una sola vez del icono público de la web oficial de cada entidad (la que figura en el registro de ESMA o, para marcas sin sociedad en el registro, su dominio oficial comprobado) y se sirven desde esta web: tu navegador no se conecta a terceros para mostrarlos. Si no hay un icono de calidad suficiente, se muestra un monograma con las iniciales. Los logotipos solo identifican a cada entidad y no implican relación ni respaldo.</p></section></div>'''
 (S/"metodologia.html").write_text(page("Metodología · Registro MiCA", "Cómo distinguimos licencias MiCA (Art. 59/63) y notificaciones (Art. 60): dato oficial de ESMA primero, inferencia solo si falta.", met, 0, "metodologia.html", [crumbs([("Inicio",""),("Metodología","metodologia.html")])], cur="metodologia"))
 # ---- legales
+LEGAL_UPDATED = {"aviso-legal.html": "2026-10-17", "privacidad.html": "2026-10-24"}
 EM = esc(CFG.get("email") or "")
 PH = lambda x: f'<a href="mailto:{x}">{x}</a>' if x else "el formulario de contacto del repositorio"
 SITE = BASE
-aviso = f"""<div class="wrap narrow legal"><header class="ph"><p class="eyebrow">Legal</p><h1>Aviso legal</h1><p class="muted">Última actualización: 17/10/2026</p></header>
+aviso = f"""<div class="wrap narrow legal"><header class="ph"><p class="eyebrow">Legal</p><h1>Aviso legal</h1><p class="muted">Última actualización: {fmt(LEGAL_UPDATED["aviso-legal.html"])}</p></header>
 <section class="card"><h2>1. Qué es este sitio</h2><p>«Registro MiCA» ({esc(SITE)}) es un <strong>proyecto personal, informativo y sin ánimo de lucro</strong>, independiente de ESMA, la CNMV y cualquier autoridad: pese a su nombre, <strong>no es un registro oficial</strong> ni tiene relación con ellas. No vende productos ni servicios, no contiene publicidad, patrocinios ni enlaces de afiliado, y no recibe ninguna remuneración de las entidades que aparecen en él.</p>
 <p>Contacto del proyecto: {PH(EM)}</p></section>
 <section class="card"><h2>2. Contenido</h2><p>La web reproduce y ordena, con fecha, información pública de registros oficiales (ESMA, CNMV, BCE) sobre proveedores de servicios de criptoactivos bajo el Reglamento (UE) 2023/1114 (MiCA).</p></section>
@@ -523,7 +524,7 @@ aviso = f"""<div class="wrap narrow legal"><header class="ph"><p class="eyebrow"
 <p class="muted">Texto orientativo; no sustituye a un asesoramiento jurídico.</p></div>"""
 (S/"aviso-legal.html").write_text(page("Aviso legal · Registro MiCA", "Aviso legal de Registro MiCA, proyecto informativo y sin ánimo de lucro sobre el registro MiCA.", aviso, 0, "aviso-legal.html", cur="legal"))
 SUBH = esc(urllib.parse.urlsplit(CFG.get("beehiivSubscribeUrl") or "").hostname or "beehiiv.com")
-priv = f"""<div class="wrap narrow legal"><header class="ph"><p class="eyebrow">Legal</p><h1>Política de privacidad</h1><p class="muted">Última actualización: 24/10/2026</p></header>
+priv = f"""<div class="wrap narrow legal"><header class="ph"><p class="eyebrow">Legal</p><h1>Política de privacidad</h1><p class="muted">Última actualización: {fmt(LEGAL_UPDATED["privacidad.html"])}</p></header>
 <section class="card"><h2>1. Responsable y contacto</h2><p>Responsable: el proyecto «Registro MiCA», de carácter personal y no comercial. Para cualquier cuestión sobre tus datos, incluido el ejercicio de tus derechos, escribe a {PH(EM)}.</p></section>
 <section class="card"><h2>2. Qué datos tratamos y para qué</h2>
 <p><strong>Navegación.</strong> Esta web no carga fuentes, formularios incrustados ni publicidad de terceros. La tipografía, los logotipos y el buscador se sirven desde esta misma web y el buscador funciona íntegramente en tu navegador. No hay registro de usuarios ni formularios que guarden datos. El único recurso externo es el contador de visitas que se describe a continuación.</p>
@@ -832,7 +833,7 @@ elif (S/"CNAME").exists(): (S/"CNAME").unlink()
 # sitemaps: índice (sitemap.xml) con dos hijos para seguir la indexación por separado en Search Console.
 # lastmod = fecha real del último cambio de datos de cada página (ESMA «última actualización», inicio/fin ya alcanzados,
 # alta en nuestro historial) o del último cambio relevante de plantilla (PAGES_REV), nunca la fecha del build.
-MAIN = [("", "1.0", "daily", M["date"]), ("marcas.html", "0.9", "weekly", M["date"]), ("proveedores.html", "0.9", "weekly", M["date"]), ("cambios.html", "0.8", "weekly", M["date"]), ("guia-mica.html", "0.7", "monthly", max(GUIDE_REV, M["date"])), ("metodologia.html", "0.4", "monthly", M["date"]), ("aviso-legal.html", "0.1", "yearly", "2026-10-17"), ("privacidad.html", "0.1", "yearly", "2026-10-17")] \
+MAIN = [("", "1.0", "daily", M["date"]), ("marcas.html", "0.9", "weekly", M["date"]), ("proveedores.html", "0.9", "weekly", M["date"]), ("cambios.html", "0.8", "weekly", M["date"]), ("guia-mica.html", "0.7", "monthly", max(GUIDE_REV, M["date"])), ("metodologia.html", "0.4", "monthly", M["date"]), ("aviso-legal.html", "0.1", "yearly", LEGAL_UPDATED["aviso-legal.html"]), ("privacidad.html", "0.1", "yearly", LEGAL_UPDATED["privacidad.html"])] \
      + [(u, "0.8", "weekly", lm) for u, lm in sorted(HUBLM.items())] + [(f'marca/{b["slug"]}.html', "0.8", "weekly", LASTMOD.get(f'marca/{b["slug"]}.html', M["date"])) for b in B]
 FICHAS = [(f'p/{e["slug"]}.html', "0.6", "weekly", flm(e)) for e in sorted(E, key=lambda x: x["slug"])]
 def urlset(L): return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f, lm in L) + "</urlset>\n"
