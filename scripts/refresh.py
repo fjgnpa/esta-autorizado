@@ -6,6 +6,7 @@ CNMV listado PDF; cryptocodes.eu. Uso: python3 scripts/refresh.py [--offline] [-
 Las fuentes de clasificación (BCE MFI, registro ESMA MiFID/AIFM/UCITS, CNMV) son obligatorias: si faltan o no se leen, incluso en
 --offline se intenta descargarlas una vez y, si no se puede, se aborta antes de escribir nada (nunca se publica una clasificación degradada)."""
 import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil, hashlib
+from bad_dates import duplicate_message, remember
 from brands_match import resolve_brands, format_unresolved, validate_brands_schema
 from entity_key import record_key, same_provider, diff_providers, identity_churn
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -94,7 +95,7 @@ def pdate(s, ref=None, field=""):
                 d = datetime.date(y, MON[m.group(2).lower()], int(m.group(1)))
                 if d <= refd: STATS["approxDates"].append((field, s)); return None   # sin año: no se inventa; se muestra el texto original
             except ValueError: pass
-    STATS["badDates"].append((field, s)); return None
+    remember(STATS["badDates"], field, s); return None
 def pdate_quiet(s, ref):
     n, b, a = STATS["dates"], len(STATS["badDates"]), len(STATS["approxDates"])
     r = pdate(s, ref); STATS["dates"] = n; del STATS["badDates"][b:]; del STATS["approxDates"][a:]; return r
@@ -202,8 +203,11 @@ PENDING = None
 def abort(msg):
     print("ABORTADO (no se escribe instantánea ni se publica):\n  - " + msg.replace("\n", "\n  - ")); sys.exit(1)
 snaps = sorted(SNAP.glob("*.json"))
-csv_items = parse_esma((SRC/"CASPS.csv").read_text(encoding="utf-8-sig")) if (SRC/"CASPS.csv").exists() else []
+csv_items = []
 if OFF:
+    # Solo offline se relee el CSV ya guardado. En el refresco en vivo lo parsea from_esma();
+    # hacerlo también aquí anotaba dos veces la misma fecha ilegible (Payhound Limited).
+    if (SRC/"CASPS.csv").exists(): csv_items = parse_esma((SRC/"CASPS.csv").read_text(encoding="utf-8-sig"))
     cur = json.loads(snaps[-1].read_text()); date, source_used = cur["lastDataUpdate"], cur.get("sourceUsed", "snapshot")
     # la instantánea ESMA se generó desde data/sources/CASPS.csv: se re-parsea con el validador actual (incluye ac_legal_basis)
     items = csv_items if (csv_items and source_used.startswith("ESMA")) else [sanitize(x) for x in cur["items"]]
@@ -235,6 +239,7 @@ else:
     errs = validate(items, [sanitize(x) for x in prev] if prev else None, COLS if raw_csv else None)
     if errs and not FORCE: abort("\n".join(errs))
     if raw_csv: csv_items = items
+    elif (SRC/"CASPS.csv").exists(): csv_items = parse_esma((SRC/"CASPS.csv").read_text(encoding="utf-8-sig"))
     # la escritura de CASPS.csv y de la instantánea se aplaza hasta pasar todos los controles (ver write_snapshot)
     PENDING = (raw_csv, f"{date}.json", json.dumps({"lastDataUpdate": date, "sourceUsed": source_used, "items": items}, ensure_ascii=False))
 # base legal oficial también para filas sin ella (p. ej. respaldo): por LEI desde el último CASPS.csv
@@ -410,7 +415,9 @@ meta = {"date": date, "count": len(act), "countAll": len(ents), "inactive": len(
         "conf": {c: sum(x["conf"] == c for x in act) for c in ("oficial", "verificado", "alta", "media", "baja")},
         "official": sum(1 for x in act if x["conf"] == "oficial"),
         "brands": len(brands), "brandsOk": sum(b["status"] == "ok" for b in brands), "snapshots": len(snaps), "nc": len(nc),
-        "built": TODAY.isoformat(), "checked": checked, "corrections": corrections, "approxDates": STATS["approxDates"], "badDates": STATS["badDates"][:20]}
+        "built": TODAY.isoformat(), "checked": checked, "corrections": corrections, "approxDates": STATS["approxDates"], "badDates": [list(x) for x in STATS["badDates"][:20]]}
+dup = duplicate_message(meta["badDates"])
+if dup and not FORCE: abort(dup)
 # ---------- control de deriva de la clasificación frente a la última versión publicada (data/build.json) ----------
 try: prev_ents = {record_key(x): x for x in json.loads((D/"build.json").read_text())["ents"] if x.get("active")}
 except Exception: prev_ents = {}
