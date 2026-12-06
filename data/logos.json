@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -324,14 +324,14 @@
    "status": "ok"
   },
   "Robinhood": {
-   "domain": null,
-   "from": null,
-   "logo": null,
-   "mode": null,
-   "lowres": null,
-   "light": null,
-   "color": null,
-   "status": "sin dominio"
+   "domain": "robinhood.com",
+   "from": "registro ESMA (web de Robinhood Europe, UAB)",
+   "logo": "robinhood-com.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#c2f200",
+   "status": "ok"
   },
   "Scalable Capital": {
    "domain": "scalable.capital",
@@ -355,7 +355,7 @@
   },
   "Trading 212": {
    "domain": "trading212.com",
-   "from": "data/brand_domains.json (verificado)",
+   "from": "registro ESMA (web de Trading 212 Markets Ltd)",
    "logo": "trading212-com.png",
    "mode": "full",
    "lowres": false,
