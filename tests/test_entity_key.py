@@ -60,6 +60,34 @@ class EntityKeyTests(unittest.TestCase):
         _p, removed, added = entity_key.diff_providers(prev, nxt)
         self.assertFalse(any("WEB3" in x["legalName"] or "VAAC" in x["legalName"] for x in removed + added))
 
+    def test_shared_lei_keeps_flowdesk_and_follows_aplo_by_name(self):
+        prev, nxt = load_snap("2026-09-08"), load_snap("2026-09-15")
+        pairs, removed, added = entity_key.diff_providers(prev, nxt)
+        self.assertFalse(any("FLOWDESK" in x["legalName"] for x in removed + added))
+        self.assertTrue(any("FLOWDESK" in a["legalName"] and "FLOWDESK" in b["legalName"] for a, b in pairs))
+        self.assertFalse(any("APLO" in a["legalName"] and "FLOWDESK" in b["legalName"] for a, b in pairs))
+        self.assertFalse(any("FLOWDESK" in a["legalName"] and "APLO" in b["legalName"] for a, b in pairs))
+        aplo = [(a, b) for a, b in pairs if "APLO" in a["legalName"]]
+        self.assertEqual(len(aplo), 1)
+        self.assertIn("APLO", aplo[0][1]["legalName"])
+        self.assertEqual(aplo[0][0]["lei"], "984500AB011S3AEF6706")
+        self.assertEqual(aplo[0][1]["lei"], "969500YKHZ31GZ7AAU02")
+        self.assertEqual(entity_key.identity_churn(removed, added), [])
+
+    def test_prosegur_suffix_is_the_same_provider_since_july(self):
+        old = next(x for x in load_snap("2026-07-13") if "PROSEGUR" in x["legalName"])
+        current = {"legalName": "PROSEGUR CUSTODIA DE ACTIVOS DIGITALES S.L.U.", "homeState": "ES", "lei": ""}
+        self.assertEqual(old["lei"], "59800G0P3PV13KLX615")
+        self.assertNotIn("S.L.U.", old["legalName"])
+        self.assertTrue(entity_key.same_provider(old, current))
+        self.assertEqual(entity_key.name_stem(old["legalName"]), entity_key.name_stem(current["legalName"]))
+        first = None
+        for stem in ("2026-07-13", "2026-09-08", "2026-10-16"):
+            if any(entity_key.same_provider(current, it) for it in load_snap(stem)):
+                first = stem
+                break
+        self.assertEqual(first, "2026-07-13")
+
     def test_two_valid_leis_are_not_the_same_provider(self):
         a = {"legalName": "Misma Sociedad S.A.", "homeState": "ES", "lei": "529900OSVFQK3XISEQ85"}
         b = {"legalName": "Misma Sociedad S.A.", "homeState": "ES", "lei": "254900GTP4UXQO1UMI36"}
