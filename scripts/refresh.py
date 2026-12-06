@@ -7,6 +7,7 @@ Las fuentes de clasificación (BCE MFI, registro ESMA MiFID/AIFM/UCITS, CNMV) so
 --offline se intenta descargarlas una vez y, si no se puede, se aborta antes de escribir nada (nunca se publica una clasificación degradada)."""
 import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil, hashlib
 from brands_match import resolve_brands, format_unresolved, validate_brands_schema
+from cnmv_text import extract as cnmv_extract
 from entity_key import record_key, same_provider, diff_providers, identity_churn
 R = pathlib.Path(__file__).resolve().parent.parent
 D, SRC, SNAP, SITE = R/"data", R/"data/sources", R/"data/snapshots", R/"site"
@@ -279,7 +280,7 @@ need(len(docs) >= MIN_UPREG, "upreg.json", f"{len(docs)} registros, mínimo {MIN
 cnmv_txt = ""
 raw = cached("cnmv.pdf", lambda: get(CNMV_PDF)[0], required=True)
 if raw:
-    try: cnmv_txt = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, capture_output=True).stdout.decode("utf-8", "ignore")
+    try: cnmv_txt = cnmv_extract(raw)
     except FileNotFoundError: abort("falta pdftotext (poppler-utils): sin él no se lee el listado CNMV y la clasificación empeoraría")
 need("PROVEEDORES" in cnmv_txt.upper() or len(cnmv_txt) > 5000, "cnmv.pdf", f"texto extraído: {len(cnmv_txt)} caracteres")
 def cnmv_type(legal):
@@ -429,6 +430,7 @@ if prev_ents:
         else: abort(msg + "\nSi el cambio es legítimo, revísalo y repite con --force.")
 def write_snapshot():
     for name, b in TMP.items(): (SRC/name).write_bytes(b)
+    if cnmv_txt: (SRC/"cnmv.txt").write_text(cnmv_txt)   # el PDF ya está en data/sources; el txt sale de ese mismo archivo
     if PENDING:
         raw_csv, fn, js = PENDING
         if raw_csv: (SRC/"CASPS.csv").write_bytes(raw_csv)
