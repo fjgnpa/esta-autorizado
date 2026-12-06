@@ -7,6 +7,7 @@ Las fuentes de clasificación (BCE MFI, registro ESMA MiFID/AIFM/UCITS, CNMV) so
 --offline se intenta descargarlas una vez y, si no se puede, se aborta antes de escribir nada (nunca se publica una clasificación degradada)."""
 import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil, hashlib
 from brands_match import resolve_brands, format_unresolved, validate_brands_schema
+from entity_key import record_key, same_provider, diff_providers, identity_churn
 R = pathlib.Path(__file__).resolve().parent.parent
 D, SRC, SNAP, SITE = R/"data", R/"data/sources", R/"data/snapshots", R/"site"
 for p in (SRC, SNAP, SITE): p.mkdir(parents=True, exist_ok=True)
@@ -170,7 +171,6 @@ def from_ct():
     date = str(d.get("lastDataUpdate", ""))
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", date): raise ValueError("CASP Tracker: fecha inválida")
     return [sanitize(x) for x in d["items"] if isinstance(x, dict)], date, raw
-def keyof(x): return (x.get("lei") or "").strip().upper() or "name:" + re.sub(r"\s+", " ", (x.get("legalName") or "").replace("\xa0", " ")).strip().lower()
 def started(x):
     """Fecha de inicio de la autorización (authDate) ya alcanzada. Una autorización que empieza en el futuro aún no permite operar."""
     d = x.get("authDate"); return not d or d <= TODAY.isoformat()
@@ -191,9 +191,9 @@ def validate(items, prev, cols=None):
         n0 = len(prev)
         if len(items) < (1 - MAXDROP) * n0: errs.append(f"el recuento cae de {n0} a {len(items)} (>{int(MAXDROP*100)} %)")
         if len(items) > (1 + MAXGROW) * n0: errs.append(f"el recuento sube de {n0} a {len(items)} (>{int(MAXGROW*100)} %)")
-        A = {keyof(x): x for x in prev}; Bk = {keyof(x): x for x in items}
-        gone = [k for k in A if k not in Bk]; gone_es = [k for k in gone if es_of(A[k])]
-        lost_es = [k for k in Bk if k in A and es_of(A[k]) and not es_of(Bk[k])]
+        pairs, gone, _added = diff_providers(prev, items)
+        gone_es = [a for a in gone if es_of(a)]
+        lost_es = [b for a, b in pairs if es_of(a) and not es_of(b)]
         if len(gone) > 10: errs.append(f"desaparecen {len(gone)} entidades")
         if len(gone_es) > 3: errs.append(f"desaparecen {len(gone_es)} entidades con España")
         if len(lost_es) > 10: errs.append(f"{len(lost_es)} entidades pierden España")
@@ -238,9 +238,9 @@ else:
     # la escritura de CASPS.csv y de la instantánea se aplaza hasta pasar todos los controles (ver write_snapshot)
     PENDING = (raw_csv, f"{date}.json", json.dumps({"lastDataUpdate": date, "sourceUsed": source_used, "items": items}, ensure_ascii=False))
 # base legal oficial también para filas sin ella (p. ej. respaldo): por LEI desde el último CASPS.csv
-LB = {keyof(x): x["legalBasis"] for x in csv_items if x.get("legalBasis")}
+LB = {record_key(x): x["legalBasis"] for x in csv_items if x.get("legalBasis")}
 for x in items:
-    if not x.get("legalBasis"): x["legalBasis"] = LB.get(keyof(x), "")
+    if not x.get("legalBasis"): x["legalBasis"] = LB.get(record_key(x), "")
 # ---------- 2. Fuentes para Art.59/60 ----------
 TMP = {}   # descargas aún no escritas en data/sources (se guardan solo si todo el run pasa los controles)
 def cached(name, fetch, required=False):
@@ -304,7 +304,7 @@ def classify(e):
     lb = e.get("legalBasis", "")
     if lb == "Article 60": return "art60", "oficial", "Campo oficial «base legal» del registro ESMA: Art. 60 (notificación de una entidad financiera ya supervisada)", "ESMA"
     if lb == "Article 63": return "art59", "oficial", "Campo oficial «base legal» del registro ESMA: Art. 63 (autorización como proveedor de servicios de criptoactivos, la licencia que exige el art. 59)", "ESMA"
-    o = OVR.get(keyof(e))
+    o = OVR.get(record_key(e))
     if o and o.get("k") in ("art59", "art60"): return o["k"], "verificado", o["why"], "verificado"
     return heuristic(e)
 OVR = json.loads((D/"overrides.json").read_text()).get("items", {}) if (D/"overrides.json").exists() else {}
@@ -329,7 +329,7 @@ def slugify(s, salt=""):
 SLUGS = D/"slugs.json"
 slugmap = json.loads(SLUGS.read_text()) if SLUGS.exists() else {}
 def slug_for(x):
-    k = keyof(x)
+    k = record_key(x)
     if k in slugmap: return slugmap[k]
     used = set(slugmap.values()); sl = slugify(x["legalName"], x.get("lei") or x["legalName"])
     while sl in used: sl += "-2"
@@ -348,7 +348,7 @@ for e in items:
         "s": e.get("services", []), "cs": cs or ([e["homeState"]] if e["homeState"] else []), "homeOnly": home_only,
         "es": active and not pending and ("ES" in cs or e["homeState"] == "ES"), "active": active, "pending": pending, "d": e.get("authDate"), "dt": e.get("authDateText", ""), "end": e.get("endDate"), "cm": e.get("comments", ""),
         "lu": e.get("lastUpdate"), "lb": e.get("legalBasis", ""),
-        "k": k, "conf": conf, "why": why, "src": src, "srcUrl": (OVR.get(keyof(e)) or {}).get("url") if src == "verificado" else SRCURL[src], "brands": []})
+        "k": k, "conf": conf, "why": why, "src": src, "srcUrl": (OVR.get(record_key(e)) or {}).get("url") if src == "verificado" else SRCURL[src], "brands": []})
 assert not any(x["es"] and x["end"] and x["end"] <= TODAY.isoformat() for x in ents), "regresión: autorización retirada marcada como operativa"
 assert not any(x["es"] and x["d"] and x["d"] > TODAY.isoformat() for x in ents), "regresión: autorización futura marcada como operativa"
 nc = []
@@ -368,25 +368,37 @@ if unlinked_brands:
     summary = "; ".join(f"{u['brand']} -> {u['matches'][0][0]} ({u['matches'][0][2]})" for u in unlinked_brands)
     print("aviso: marcas sin sociedad en data/brands.json que coinciden con ESMA:", summary)
     gh_notice("warning", f"Marcas en data/brands.json sin enlazar que ahora figuran en ESMA: {summary}")
-# ---------- 4. Cambios (clave: LEI) y fichas dadas de baja ----------
+# ---------- 4. Cambios y fichas dadas de baja ----------
 snaps = sorted(set(SNAP.glob("*.json")) | ({SNAP/PENDING[1]} if PENDING else set())); changes = []   # incluye la instantánea aún no escrita
 def rd(p): return PENDING[2] if PENDING and p == SNAP/PENDING[1] else p.read_text()
-cur_keys = {keyof(x) for x in items}; bySlugKey = {keyof(x): slug_for(x) for x in items}
+bySlugKey = {record_key(x): slug_for(x) for x in items}
 gone = {}
 def es(x): return es_of(x)
+def slug_of(x):
+    k = record_key(x)
+    if k in bySlugKey: return bySlugKey[k]
+    for y in items:
+        if same_provider(x, y): return bySlugKey.get(record_key(y))
+    return (gone.get(k) or {}).get("slug")
 for a, b in zip(snaps, snaps[1:]):
-    A = {keyof(x): x for x in json.loads(rd(a))["items"]}; B = {keyof(x): x for x in json.loads(rd(b))["items"]}
-    if b == snaps[-1]: B = {keyof(x): x for x in items}
-    for k in A:
-        if k not in B and k not in cur_keys:
-            x = sanitize(A[k]); gone[k] = {"slug": slug_for(x), "n": x["name"], "l": x["legalName"], "h": x["homeState"], "a": x["authority"], "lei": x["lei"],
-                                          "last": a.stem, "removed": b.stem, "w": x["websiteHref"]}
-    changes.append({"from": a.stem, "to": b.stem, "total": len(B),
-        "added": [[clean(B[k]["legalName"]), B[k]["homeState"], es(B[k]), bySlugKey.get(k)] for k in B if k not in A],
-        "removed": [[clean(A[k]["legalName"]), A[k]["homeState"], (gone.get(k) or {}).get("slug") or bySlugKey.get(k)] for k in A if k not in B],
-        "es": [[clean(B[k]["legalName"]), es(B[k]), bySlugKey.get(k)] for k in B if k in A and es(A[k]) != es(B[k])]})
-for k in list(gone):
-    if k in cur_keys: del gone[k]
+    A_items = json.loads(rd(a))["items"]
+    B_items = items if b == snaps[-1] else json.loads(rd(b))["items"]
+    pairs, removed, added = diff_providers(A_items, B_items)
+    churn = identity_churn(removed, added)
+    if churn: abort("la comparación de instantáneas parte en dos a la misma entidad:\n" + "\n".join(churn))
+    for x in removed:
+        if any(same_provider(x, y) for y in items): continue
+        k = record_key(x)
+        sx = sanitize(x)
+        gone[k] = {"slug": slug_for(sx), "n": sx["name"], "l": sx["legalName"], "h": sx["homeState"], "a": sx["authority"], "lei": sx["lei"],
+                   "last": a.stem, "removed": b.stem, "w": sx["websiteHref"]}
+    changes.append({"from": a.stem, "to": b.stem, "total": len(B_items),
+        "added": [[clean(x["legalName"]), x["homeState"], es(x), slug_of(x)] for x in added],
+        "removed": [[clean(x["legalName"]), x["homeState"], slug_of(x)] for x in removed],
+        "es": [[clean(n["legalName"]), es(n), slug_of(n)] for p, n in pairs if es(p) != es(n)]})
+for k, g in list(gone.items()):
+    probe = {"legalName": g["l"], "homeState": g["h"], "lei": g["lei"]}
+    if any(same_provider(probe, y) for y in items): del gone[k]
 changes.reverse()
 act = [x for x in ents if x["active"] and not x["pending"]]   # operativos hoy: sin retirada y con fecha de inicio alcanzada
 pend = [x for x in ents if x["pending"]]
@@ -400,11 +412,10 @@ meta = {"date": date, "count": len(act), "countAll": len(ents), "inactive": len(
         "brands": len(brands), "brandsOk": sum(b["status"] == "ok" for b in brands), "snapshots": len(snaps), "nc": len(nc),
         "built": TODAY.isoformat(), "checked": checked, "corrections": corrections, "approxDates": STATS["approxDates"], "badDates": STATS["badDates"][:20]}
 # ---------- control de deriva de la clasificación frente a la última versión publicada (data/build.json) ----------
-def ekey(x): return (x.get("lei") or "").upper() or re.sub(r"\s+", " ", x.get("l", "")).lower()
-try: prev_ents = {ekey(x): x for x in json.loads((D/"build.json").read_text())["ents"] if x.get("active")}
+try: prev_ents = {record_key(x): x for x in json.loads((D/"build.json").read_text())["ents"] if x.get("active")}
 except Exception: prev_ents = {}
 if prev_ents:
-    common = [(prev_ents[ekey(x)], x) for x in act + pend if ekey(x) in prev_ents]
+    common = [(prev_ents[record_key(x)], x) for x in act + pend if record_key(x) in prev_ents]
     moved = [(a, b) for a, b in common if a["k"] != b["k"]]
     off_moved = [(a, b) for a, b in moved if b["conf"] == "oficial"]           # el campo oficial de ESMA manda: se acepta
     inf_moved = [(a, b) for a, b in moved if b["conf"] != "oficial"]

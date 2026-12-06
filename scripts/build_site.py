@@ -2,6 +2,7 @@
 """Registro MiCA: genera el sitio estático (site/) desde data/build.json y data/logos.json.
 SITE_BASE (variable de entorno) o data/config.json → useCustomDomain decide la URL canónica."""
 import json, pathlib, html, shutil, hashlib, re, os, unicodedata, base64, datetime, urllib.parse
+from entity_key import same_provider
 R = pathlib.Path(__file__).resolve().parent.parent; S = R/"site"
 CFG = json.load(open(R/"data/config.json"))
 BASE = (os.environ.get("SITE_BASE") or "").strip() or (CFG.get("siteBaseCustom") if CFG.get("useCustomDomain") else CFG.get("siteBaseGithub")) or "https://fjgnpa.github.io/esta-autorizado/"
@@ -295,30 +296,16 @@ def weblinks(e):
     return f'<span class="wl">{h}</span>' if h else "—"
 def ecard(e, up="../"):
     return f'<a class="bc" href="{up}p/{e["slug"]}.html">{elogo(e, "md", up)}<span class="bc-t"><b>{esc(e["n"])}</b><small>{esc(C.get(e["h"], e["h"]))} · {esc(kind(e)[2])}</small>{stsmall(e)}</span></a>'
-# Primera aparición y reapariciones, a partir de las instantáneas (clave: LEI).
-# Una alta posterior no es la primera vez: si el LEI ya figuraba, salió y volvió,
-# la fecha correcta es la instantánea más antigua. No decimos «apareció por primera
-# vez» si ya estaba en la primera instantánea del archivo: entonces no vimos el alta real.
-# Un LEI con o sin el dígito de control (20 vs 19) cuenta como la misma entidad al
-# detectar ausencias, para no tratar un error de formato como baja y reaparición.
-def _keyof(x):
-    return (x.get("lei") or "").strip().upper() or "name:" + re.sub(r"\s+", " ", (x.get("legalName") or x.get("l") or "").replace("\xa0", " ")).strip().lower()
-def _related(a, b):
-    if a == b: return True
-    if not a or not b or a.startswith("name:") or b.startswith("name:"): return False
-    return min(len(a), len(b)) >= 18 and abs(len(a) - len(b)) == 1 and (a.startswith(b) or b.startswith(a))
-_snap_keys = []
+_snaps = []
 for _p in sorted((R/"data/snapshots").glob("*.json")):
-    _snap_keys.append((_p.stem, [_keyof(x) for x in json.loads(_p.read_text())["items"]]))
-_first_arch = _snap_keys[0][0] if _snap_keys else None
+    _snaps.append((_p.stem, json.loads(_p.read_text())["items"]))
+_first_arch = _snaps[0][0] if _snaps else None
 FIRST, REAP = {}, {}
 for _e in E:
-    _k = _keyof({"lei": _e.get("lei"), "legalName": _e.get("l")})
-    _exact = [d for d, keys in _snap_keys if _k in keys]
-    _present = [d for d, keys in _snap_keys if any(_related(_k, o) for o in keys)]
-    if _exact and _exact[0] != _first_arch: FIRST[_e["slug"]] = _exact[0]
+    _present = [d for d, rows in _snaps if any(same_provider(_e, it) for it in rows)]
+    if _present and _present[0] != _first_arch: FIRST[_e["slug"]] = _present[0]
     if not _present: continue
-    _pset, _all = set(_present), [d for d, _ in _snap_keys]
+    _pset, _all = set(_present), [d for d, _ in _snaps]
     _i = _all.index(_present[0]); _gaps = []
     while _i < len(_all):
         if _all[_i] not in _pset:
