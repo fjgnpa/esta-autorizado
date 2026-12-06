@@ -6,6 +6,7 @@ CNMV listado PDF; cryptocodes.eu. Uso: python3 scripts/refresh.py [--offline] [-
 Las fuentes de clasificación (BCE MFI, registro ESMA MiFID/AIFM/UCITS, CNMV) son obligatorias: si faltan o no se leen, incluso en
 --offline se intenta descargarlas una vez y, si no se puede, se aborta antes de escribir nada (nunca se publica una clasificación degradada)."""
 import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil, hashlib
+from brands_match import resolve_brands, format_unresolved, validate_brands_schema
 R = pathlib.Path(__file__).resolve().parent.parent
 D, SRC, SNAP, SITE = R/"data", R/"data/sources", R/"data/snapshots", R/"site"
 for p in (SRC, SNAP, SITE): p.mkdir(parents=True, exist_ok=True)
@@ -350,27 +351,23 @@ for e in items:
         "k": k, "conf": conf, "why": why, "src": src, "srcUrl": (OVR.get(keyof(e)) or {}).get("url") if src == "verificado" else SRCURL[src], "brands": []})
 assert not any(x["es"] and x["end"] and x["end"] <= TODAY.isoformat() for x in ents), "regresión: autorización retirada marcada como operativa"
 assert not any(x["es"] and x["d"] and x["d"] > TODAY.isoformat() for x in ents), "regresión: autorización futura marcada como operativa"
-byL = {re.sub(r"\s+", " ", x["l"]).lower(): x for x in ents}
 nc = []
 raw = cached("NCASP.csv", lambda: get(ESMA_NC, 90, BROWSER)[0])
 if raw:
     for x in csv.DictReader(io.StringIO(raw.decode("utf-8-sig", "ignore"))):
         nc.append({"n": clean(x.get("ae_commercial_name") or x.get("ae_lei_name")), "l": clean(x.get("ae_lei_name")), "a": clean(x.get("ae_competentAuthority")), "w": " ".join(urls(x.get("ae_website")))})
-def nrm(s): return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
-brands = []
-for b in json.loads((D/"brands.json").read_text())["brands"]:
-    hits = [byL[l.lower()] for l in b["legalNames"] if l.lower() in byL]
-    for h in hits: h["brands"].append(b["brand"])
-    # aviso NCASP: solo coincidencia exacta del nombre comercial o legal, o lista revisada a mano en brands.json ("ncasp")
-    want = {nrm(b["brand"])} | {nrm(x) for x in b.get("ncasp", [])}
-    warn = [x for x in nc if nrm(x["n"]) in want or nrm(x["l"]) in want]
-    if hits: st = "ok"
-    elif b.get("state"): st = b["state"]
-    elif b["category"] == "wallet": st = "autocustodia"
-    elif b["category"] == "banco/neobanco/pagos": st = "sincripto"
-    else: st = "nofigura"
-    brands.append({"b": b["brand"], "cat": b["category"], "e": [h["slug"] for h in hits], "status": st, "aliases": b.get("aliases", []),
-                   "src": b["source"], "note": b["note"], "warn": warn[:3]})
+brands_cfg = json.loads((D/"brands.json").read_text())["brands"]
+brand_errs = validate_brands_schema(brands_cfg)
+brands, unresolved_brands, unlinked_brands = resolve_brands(brands_cfg, ents, nc)
+brand_errs.extend(format_unresolved(unresolved_brands))
+if brand_errs:
+    msg = "\n".join(brand_errs)
+    if FORCE: print("aviso (--force) mapeo de marcas:\n  - " + msg.replace("\n", "\n  - "))
+    else: abort("mapeo roto en data/brands.json:\n" + msg)
+if unlinked_brands:
+    summary = "; ".join(f"{u['brand']} -> {u['matches'][0][0]} ({u['matches'][0][2]})" for u in unlinked_brands)
+    print("aviso: marcas sin sociedad en data/brands.json que coinciden con ESMA:", summary)
+    gh_notice("warning", f"Marcas en data/brands.json sin enlazar que ahora figuran en ESMA: {summary}")
 # ---------- 4. Cambios (clave: LEI) y fichas dadas de baja ----------
 snaps = sorted(set(SNAP.glob("*.json")) | ({SNAP/PENDING[1]} if PENDING else set())); changes = []   # incluye la instantánea aún no escrita
 def rd(p): return PENDING[2] if PENDING and p == SNAP/PENDING[1] else p.read_text()
