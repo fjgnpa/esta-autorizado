@@ -305,7 +305,7 @@
   },
   "Uphold": {
    "domain": "uphold.com",
-   "from": "data/brand_domains.json (verificado)",
+   "from": "registro ESMA (web de Uphold Digital Assets Europe, Unipessoal Lda)",
    "logo": "uphold-com.png",
    "mode": "full",
    "lowres": false,
@@ -714,9 +714,9 @@
    "status": "ok"
   },
   "Transak": {
-   "domain": "transak.com",
-   "from": "data/brand_domains.json (verificado)",
-   "logo": "transak-com.png",
+   "domain": "eu.transak.com",
+   "from": "registro ESMA (web de Transak GmbH)",
+   "logo": "eu-transak-com.png",
    "mode": "full",
    "lowres": false,
    "light": false,
@@ -835,7 +835,7 @@
   },
   "StackinSat": {
    "domain": "stackinsat.com",
-   "from": "data/brand_domains.json (verificado)",
+   "from": "registro ESMA (web de STACKINSAT SAS)",
    "logo": "stackinsat-com.png",
    "mode": "pad",
    "lowres": false,
@@ -844,14 +844,14 @@
    "status": "ok"
   },
   "Venga": {
-   "domain": null,
-   "from": null,
-   "logo": null,
-   "mode": null,
-   "lowres": null,
-   "light": null,
-   "color": null,
-   "status": "sin dominio"
+   "domain": "venga.com",
+   "from": "registro ESMA (web de VENGA EUROPE S.L.)",
+   "logo": "venga-com.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#ff6000",
+   "status": "ok"
   },
   "Prosegur Crypto": {
    "domain": "prosegurcrypto.com",
@@ -985,7 +985,7 @@
   },
   "Abanca": {
    "domain": "abanca.com",
-   "from": "data/brand_domains.json (verificado)",
+   "from": "registro ESMA (web de ABANCA CORPORACION BANCARIA, S.A.)",
    "logo": "abanca-com.png",
    "mode": "full",
    "lowres": false,
@@ -12740,28 +12740,6 @@
    ],
    "mode": "pad",
    "color": "#e64f42",
-   "light": false,
-   "lowres": false
-  },
-  "transak.com": {
-   "domain": "transak.com",
-   "checked": "2026-10-17",
-   "home": "https://transak.com/",
-   "ids": [
-    "Crypto Payment Rail for Financial Applications | Transak",
-    "Crypto Payment Rail for Financial Applications | Transak"
-   ],
-   "verified": "portada",
-   "status": "ok",
-   "file": "transak-com.png",
-   "src": "icon",
-   "url": "https://transak.com/favicon-new.png",
-   "orig": [
-    768,
-    768
-   ],
-   "mode": "full",
-   "color": "#1c66dd",
    "light": false,
    "lowres": false
   },
