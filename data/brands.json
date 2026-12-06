@@ -312,8 +312,13 @@
   {
    "brand": "Uphold",
    "category": "exchange",
-   "legalNames": [],
-   "source": "Búsqueda en ESMA CASPS.csv sin coincidencia",
+   "legalNames": [
+    "Uphold Digital Assets Europe, Unipessoal Lda"
+   ],
+   "leis": [
+    "254900QWGNL1STBZDC19"
+   ],
+   "source": "ESMA CASPS.csv: coincidencia del nombre comercial (ae_commercial_name) o legal (ae_lei_name), revisada a mano",
    "note": ""
   },
   {
@@ -693,8 +698,13 @@
   {
    "brand": "Transak",
    "category": "compra/rampa/app",
-   "legalNames": [],
-   "source": "Búsqueda en ESMA CASPS.csv sin coincidencia",
+   "legalNames": [
+    "Transak GmbH"
+   ],
+   "leis": [
+    "529900EEGMA1G5Y2DT85"
+   ],
+   "source": "ESMA CASPS.csv: coincidencia del nombre comercial (ae_commercial_name) o legal (ae_lei_name), revisada a mano",
    "note": ""
   },
   {
@@ -785,16 +795,26 @@
   {
    "brand": "StackinSat",
    "category": "compra/rampa/app",
-   "legalNames": [],
-   "source": "Búsqueda en ESMA CASPS.csv sin coincidencia",
+   "legalNames": [
+    "STACKINSAT SAS"
+   ],
+   "leis": [
+    "9695001QQ8Y9VMBBQP62"
+   ],
+   "source": "ESMA CASPS.csv: coincidencia del nombre comercial (ae_commercial_name) o legal (ae_lei_name), revisada a mano",
    "note": ""
   },
   {
    "brand": "Venga",
    "category": "exchange",
-   "legalNames": [],
-   "source": "Búsqueda en ESMA CASPS.csv sin coincidencia",
-   "note": "Expansión (01/07/2026) informa de autorización CNMV, pero no aparece en el CSV de ESMA con ese nombre: pendiente de verificar su sociedad."
+   "legalNames": [
+    "VENGA EUROPE S.L."
+   ],
+   "leis": [
+    "95980056YZ3H2T2ADP41"
+   ],
+   "source": "ESMA CASPS.csv: coincidencia del nombre comercial (ae_commercial_name) o legal (ae_lei_name), revisada a mano",
+   "note": ""
   },
   {
    "brand": "Prosegur Crypto",
@@ -905,8 +925,13 @@
   {
    "brand": "Abanca",
    "category": "banco/neobanco/pagos",
-   "legalNames": [],
-   "source": "Búsqueda en ESMA CASPS.csv sin coincidencia",
+   "legalNames": [
+    "ABANCA CORPORACION BANCARIA, S.A."
+   ],
+   "leis": [
+    "54930056IRBXK0Q1FP96"
+   ],
+   "source": "ESMA CASPS.csv: coincidencia del nombre comercial (ae_commercial_name) o legal (ae_lei_name), revisada a mano",
    "note": ""
   },
   {
