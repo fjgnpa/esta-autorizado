@@ -3,6 +3,7 @@
 SITE_BASE (variable de entorno) o data/config.json → useCustomDomain decide la URL canónica."""
 import json, pathlib, html, shutil, hashlib, re, os, unicodedata, base64, datetime, urllib.parse
 from entity_key import same_provider
+from status_text import EMPIEZA, NO_NOTIF, PUEDE, RETIRADA
 R = pathlib.Path(__file__).resolve().parent.parent; S = R/"site"
 CFG = json.load(open(R/"data/config.json"))
 BASE = (os.environ.get("SITE_BASE") or "").strip() or (CFG.get("siteBaseCustom") if CFG.get("useCustomDomain") else CFG.get("siteBaseGithub")) or "https://fjgnpa.github.io/esta-autorizado/"
@@ -108,13 +109,13 @@ def est(e):
     return "ok" if e["es"] else "no"
 def esb(e):
     s = est(e)
-    if s == "ret": return f'<span class="pill no">{ICON["x"]}Autorización retirada{(" · " + esc(fmt(e["end"]))) if e.get("end") else ""}</span>'
-    if s == "pend": return f'<span class="pill pend">{ICON["clock"]}Autorizado, empieza el {esc(fmt(e["d"]))}</span>'
-    return f'<span class="pill {"ok" if e["es"] else "no"}">{ICON["check"] if e["es"] else ICON["x"]}{"Puede operar en España" if e["es"] else "España no notificada"}</span>'
+    if s == "ret": return f'<span class="pill no">{ICON["x"]}{RETIRADA}{(" · " + esc(fmt(e["end"]))) if e.get("end") else ""}</span>'
+    if s == "pend": return f'<span class="pill pend">{ICON["clock"]}{EMPIEZA} {esc(fmt(e["d"]))}</span>'
+    return f'<span class="pill {"ok" if e["es"] else "no"}">{ICON["check"] if e["es"] else ICON["x"]}{PUEDE if e["es"] else NO_NOTIF}</span>'
 def kb(e): c, t, a = kind(e); return f'<span class="pill {c}" title="{esc(e["why"])}">{t}<em>{a}</em></span>'
-BST = {"ok": ("ok", "check", "Puede operar en España", "Puede operar en España"),
-       "sin": ("no", "minus", "España no notificada", "Sin España notificada"),
-       "ret": ("no", "x", "Autorización retirada", "Autorización retirada"),
+BST = {"ok": ("ok", "check", PUEDE, PUEDE),
+       "sin": ("no", "minus", NO_NOTIF, "Sin España notificada"),
+       "ret": ("no", "x", RETIRADA, RETIRADA),
        "pend": ("pend", "clock", "Autorizado, aún no empieza", "Empieza más adelante"),
        "nofig": ("no", "x", "No figura en el registro MiCA", "No figura"),
        "auto": ("neu", "minus", "No aplica · monedero de autocustodia", "No aplica · autocustodia"),
@@ -227,9 +228,9 @@ last = CH[0] if CH else None
 def stsmall(e):
     if e is None: return ""
     s = est(e)
-    if s == "ok": return f'<span class="st ok">{ICON["check"]}Puede operar en España</span>'
-    if s == "ret": return f'<span class="st no">{ICON["x"]}Autorización retirada</span>'
-    if s == "pend": return f'<span class="st pend">{ICON["clock"]}Autorizado, empieza el {esc(fmt(e["d"]))}</span>'
+    if s == "ok": return f'<span class="st ok">{ICON["check"]}{PUEDE}</span>'
+    if s == "ret": return f'<span class="st no">{ICON["x"]}{RETIRADA}</span>'
+    if s == "pend": return f'<span class="st pend">{ICON["clock"]}{EMPIEZA} {esc(fmt(e["d"]))}</span>'
     return f'<span class="st no">{ICON["minus"]}Sin España notificada</span>'
 def chg_teaser():
     if not last: return ""
