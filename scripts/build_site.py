@@ -3,6 +3,7 @@
 SITE_BASE (variable de entorno) o data/config.json → useCustomDomain decide la URL canónica."""
 import json, pathlib, html, shutil, hashlib, re, os, unicodedata, base64, datetime, urllib.parse
 from entity_key import same_provider
+from seo_meta import dfit, tn1
 R = pathlib.Path(__file__).resolve().parent.parent; S = R/"site"
 CFG = json.load(open(R/"data/config.json"))
 BASE = (os.environ.get("SITE_BASE") or "").strip() or (CFG.get("siteBaseCustom") if CFG.get("useCustomDomain") else CFG.get("siteBaseGithub")) or "https://fjgnpa.github.io/esta-autorizado/"
@@ -25,7 +26,12 @@ def fit(cands, n=60):
     for c in cands:
         if len(c) <= n: return c
     c = cands[-1]; return c[:n-1].rsplit(" ", 1)[0] + "…"
-def clip(s, n=160): return s if len(s) <= n else s[:n-1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+def kdesc(e):
+    """Tipo de habilitación en una sola pareja de paréntesis (sin «(inferida) (Art. 59 · inferido)»)."""
+    _, t, a = kind(e)
+    if e["k"] == "art59" and e["conf"] == "media": return "Licencia MiCA inferida (Art. 59)"
+    if e["k"] == "art60" and e["conf"] not in ("oficial", "verificado", "alta"): return "Probable notificación (Art. 60)"
+    return f"{t} ({a})"
 try:
     from zoneinfo import ZoneInfo; TODAY = datetime.datetime.now(ZoneInfo("Europe/Madrid")).date()
 except Exception: TODAY = datetime.date.today()
@@ -279,7 +285,7 @@ DATASET = {"@context":"https://schema.org","@type":"Dataset","name":"Proveedores
     "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":BASE+"datos/proveedores.json"},
                     {"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":BASE+"datos/proveedores.csv"}]}
 if SNAPD: DATASET["temporalCoverage"] = f"{SNAPD[0]}/{M['date']}"
-(S/"index.html").write_text(page("Registro MiCA · ¿Exchange cripto autorizado en España?", clip(f"Buscador del registro MiCA de ESMA: {M['count']} proveedores activos en la UE/EEE, {M['es']} pueden operar en España. Datos a {fmt(M['date'])}."), home, 0, "",
+(S/"index.html").write_text(page("Registro MiCA · ¿Exchange cripto autorizado en España?", dfit(f"Buscador del registro MiCA de ESMA: {M['count']} proveedores activos en la UE/EEE, {M['es']} pueden operar en España. Datos a {fmt(M['date'])}."), home, 0, "",
     [{"@context":"https://schema.org","@type":"WebSite","name":"Registro MiCA","url":BASE,"inLanguage":"es"}, ORG, DATASET], cur="buscar"))
 def crumbs(items): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+u} for i,(n,u) in enumerate(items)]}
 def verdict(cls, h, p, extra=""):
@@ -316,6 +322,15 @@ for _e in E:
         else:
             _i += 1
     if _gaps: REAP[_e["slug"]] = _gaps
+PAGES_REV = "2026-10-27"   # último cambio relevante de plantilla en fichas y países (resumen, enlaces)
+def flm(e):
+    ds = [e.get("lu") or "", FIRST.get(e["slug"], ""), PAGES_REV] + [x for x in (e.get("d"), e.get("end")) if x and x <= _TD]
+    if REAP.get(e["slug"]): ds.extend(b for _, b in REAP[e["slug"]])
+    return max(ds)
+def fmod(e):
+    """Fecha de última modificación de la ficha: la misma en JSON-LD (dateModified) y en el sitemap (lastmod).
+    Cada ficha muestra «Registro ESMA a {fecha del fichero}», así que su texto cambia con cada fichero nuevo de ESMA."""
+    return max(M["date"], flm(e))
 def related_ents(e, n=6):
     """Enlaces internos rastreables: vecinos (por orden alfabético, en círculo) entre los proveedores del mismo país.
     Así cada ficha recibe enlaces de otras fichas, no solo las primeras de la lista."""
@@ -361,7 +376,7 @@ def resumen(e):
     cnmv = f' y en el <a href="{CNMV_URL}" {EXT}>listado de la CNMV</a>' if (e["es"] or e["h"] == "ES") else ""
     chk = f'Para comprobarlo tú, busca «{esc(e["l"])}»{lei} en el <a href="{ESMA_URL}" {EXT}>registro MiCA de ESMA</a>{cnmv}.'
     return f'<section class="card"><h2>En resumen</h2><p>{" ".join(p)}</p><p class="muted">{chk}</p></section>'
-def entld(e, title, desc):
+def entld(e, title, desc, dm):
     org = {"@type": "Organization", "name": e["n"], "legalName": e["l"]}
     if e.get("lei"): org["leiCode"] = e["lei"]
     if e.get("addr"): org["address"] = e["addr"]
@@ -369,7 +384,7 @@ def entld(e, title, desc):
     if w: org["url"] = w
     if e.get("active", True) and not e.get("pending") and e["cs"]: org["areaServed"] = [C.get(x, x) for x in e["cs"]]
     return {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": BASE + f'p/{e["slug"]}.html', "inLanguage": "es",
-            "dateModified": M["date"], "isPartOf": {"@type": "WebSite", "name": "Registro MiCA", "url": BASE}, "about": org}
+            "dateModified": dm, "isPartOf": {"@type": "WebSite", "name": "Registro MiCA", "url": BASE}, "about": org}
 for e in E:
     c, t, a = kind(e); hs = C.get(e["h"], e["h"]); act = e.get("active", True)
     cty = "".join(f'<span class="{"es" if x == "ES" else ""}">{esc(C.get(x, x))}</span>' for x in e["cs"]) or "—"
@@ -390,8 +405,9 @@ for e in E:
         meta_d = "No consta que pueda operar en España."
     dup = ncount[e["n"].lower()] > 1
     tag = (f" ({hs})" if nhcount[(e["n"].lower(), e["h"])] == 1 else f" ({hs}, LEI …{(e['lei'] or e['slug'])[-4:]})") if dup else ""
-    nm_t = e["n"] + tag
-    title = fit([f"{nm_t}: ¿autorizado en España? MiCA", f"{nm_t} · registro MiCA", nm_t]) if not dup else (e["n"][:60 - len(tag) - 1].rstrip() + ("…" if len(e["n"]) > 60 - len(tag) - 1 else "") + tag)
+    n1 = tn1(e["n"])   # nombres comerciales de ESMA separados por «|»: el título usa solo el primero
+    nm_t = n1 + tag
+    title = fit([f"{nm_t}: ¿autorizado en España? MiCA", f"{nm_t} · registro MiCA", nm_t]) if not dup else (n1[:60 - len(tag) - 1].rstrip() + ("…" if len(n1) > 60 - len(tag) - 1 else "") + tag)
     if dup and len(title) <= 34: title = fit([title + ": ¿autorizado en España?", title + " · registro MiCA", title])
     srcu = safe_url(e.get("srcUrl"))
     ctyh = "Países notificados (antes de la retirada)" if not act else ("Solo en su país de origen" if e.get("homeOnly") else "Países donde puede operar")
@@ -412,8 +428,11 @@ for e in E:
 {newsbox()}
 {brandlinks(e)}
 {related_ents(e)}</div>'''
-    desc = clip(f'{e["l"]} ({hs}). {meta_d} {t} ({a}). Registro ESMA a {fmt(M["date"])}.')
-    (S/"p"/f'{e["slug"]}.html').write_text(page(title, desc, body, 1, f'p/{e["slug"]}.html', [entld(e, title, desc), crumbs([("Inicio",""),("Proveedores","proveedores.html"),(hs,f'pais/{cslug(e["h"])}.html'),(e["n"],f'p/{e["slug"]}.html')])]))
+    _dd = fmt(M["date"])
+    _l = e["l"].rstrip(".")   # sin punto doble cuando la razón social acaba en «.» (S.A., d.o.o.)
+    desc = dfit([f'{e["l"]} ({hs}). {meta_d} {kdesc(e)}. Registro ESMA a {_dd}.', f'{_l}. {meta_d} {kdesc(e)}. Registro ESMA a {_dd}.',
+                 f'{_l}. {meta_d} Registro ESMA a {_dd}.', f'{tn1(e["n"]).rstrip(".")}. {meta_d} Registro ESMA a {_dd}.'])
+    (S/"p"/f'{e["slug"]}.html').write_text(page(title, desc, body, 1, f'p/{e["slug"]}.html', [entld(e, title, desc, fmod(e)), crumbs([("Inicio",""),("Proveedores","proveedores.html"),(hs,f'pais/{cslug(e["h"])}.html'),(e["n"],f'p/{e["slug"]}.html')])]))
 def _ln(x): return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", x or "").encode("ascii", "ignore").decode().lower())
 for g in GONE:
     twin = next((x for x in E if _ln(x["l"]) == _ln(g["l"]) and x["h"] == g["h"]), None)
@@ -422,7 +441,7 @@ for g in GONE:
 <section class="phead card">{tile({}, g["n"], "lg")}<div><h1>{esc(g["n"])}</h1><p class="muted">{esc(g["l"])}</p><div class="pills"><span class="pill no">{ICON["x"]}Ya no figura en el registro</span></div></div></section>
 {verdict("v-no", f'Ya no figura en el registro MiCA desde el {esc(fmt(g["removed"]))}', f'Aparecía en la instantánea del {esc(fmt(g["last"]))} y no en la del {esc(fmt(g["removed"]))}. Sin entrada en el registro no consta que pueda prestar servicios cripto bajo MiCA. Si crees que es un error, compruébalo en ESMA.')}
 <section class="card"><h2>Último dato conocido</h2><dl class="kv"><dt>Sociedad</dt><dd>{esc(g["l"])}</dd><dt>País de origen</dt><dd>{esc(C.get(g["h"], g["h"]))}</dd><dt>Supervisor</dt><dd>{esc(g["a"])}</dd><dt>LEI</dt><dd><code>{esc(g["lei"] or "—")}</code></dd></dl></section>{twinh}</div>'''
-    (S/"p"/f'{g["slug"]}.html').write_text(page(fit([f'{g["n"]}: ya no figura en el registro MiCA', f'{g["n"]} · baja del registro MiCA']) if len(g["n"]) < 40 else g["n"][:38].rstrip() + "… · baja del registro", clip(f'{g["l"]} ya no figura en el registro MiCA de ESMA desde el {fmt(g["removed"])}.'), body, 1, f'p/{g["slug"]}.html', robots="noindex"))
+    (S/"p"/f'{g["slug"]}.html').write_text(page(fit([f'{g["n"]}: ya no figura en el registro MiCA', f'{g["n"]} · baja del registro MiCA']) if len(g["n"]) < 40 else g["n"][:38].rstrip() + "… · baja del registro", dfit(f'{g["l"]} ya no figura en el registro MiCA de ESMA desde el {fmt(g["removed"])}.'), body, 1, f'p/{g["slug"]}.html', robots="noindex"))
 # ---- cambios
 def li(name, slug, extra=""):
     e = bySlug.get(slug) if slug else None
@@ -593,38 +612,52 @@ for b in B:
         e0 = next(x for x in ents if x["es"]); ver = ("v-ok", f"Sí. {nm} puede prestar servicios cripto en España")
         vtxt = f'Opera a través de <b>{esc(e0["l"])}</b> ({esc(C.get(e0["h"], e0["h"]))}), que figura en el registro MiCA de ESMA con autorización vigente y {"España como país de origen" if e0["h"] == "ES" else "España entre sus países de servicio"}.'
         a1 = f'Sí. Según el registro MiCA de ESMA a {dt}, {bn} opera en la UE a través de {e0["l"]} ({C.get(e0["h"], e0["h"])}), con autorización vigente y acceso a España. Tipo: {kind(e0)[1]} ({kind(e0)[2]}).'
-        desc = f'Sí: {bn} figura en el registro MiCA de ESMA ({e0["l"]}, {C.get(e0["h"], e0["h"])}) y puede operar en España. {kind(e0)[1]} ({kind(e0)[2]}). Datos a {dt}.'
+        _c = C.get(e0["h"], e0["h"])
+        desc = [f'Sí: {bn} figura en el registro MiCA de ESMA ({e0["l"]}, {_c}) y puede operar en España. {kdesc(e0)}. Datos a {dt}.',
+                f'Sí: {bn} figura en el registro MiCA de ESMA ({e0["l"]}) y puede operar en España. {kdesc(e0)}. Datos a {dt}.',
+                f'Sí: {bn} ({e0["l"]}) puede operar en España según el registro MiCA de ESMA. {kdesc(e0)}. Datos a {dt}.',
+                f'Sí: {bn} figura en el registro MiCA de ESMA ({e0["l"]}) y puede operar en España. Datos a {dt}.',
+                f'Sí: {bn} ({e0["l"]}) puede operar en España según el registro MiCA de ESMA. Datos a {dt}.']
     elif st == "ret":
         e0 = max(ents, key=lambda x: x["end"] or ""); ver = ("v-no", f"No. La autorización MiCA de {nm} fue retirada")
         cm = f' Comentario de ESMA: «{esc(e0["cm"])}».' if e0.get("cm") else ""
         vtxt = f'Su sociedad <b>{esc(e0["l"])}</b> ({esc(C.get(e0["h"], e0["h"]))}) tuvo autorización MiCA, pero el registro de ESMA indica que terminó el <b>{esc(fmt(e0["end"]))}</b>.{cm} Ya no puede prestar servicios cripto con esa autorización, tampoco en España.'
         a1 = f'No. La autorización MiCA de {e0["l"]} terminó el {fmt(e0["end"])} según el registro de ESMA a {dt}: ya no puede prestar servicios cripto con ella en España.'
-        desc = f'No: la autorización MiCA de {bn} ({e0["l"]}) fue retirada el {fmt(e0["end"])} según ESMA. Ya no puede operar en España. Datos a {dt}.'
+        desc = [f'No: la autorización MiCA de {bn} ({e0["l"]}) fue retirada el {fmt(e0["end"])} según ESMA. Ya no puede operar en España. Datos a {dt}.',
+                f'No: la autorización MiCA de {bn} ({e0["l"]}) fue retirada el {fmt(e0["end"])} según ESMA. Datos a {dt}.',
+                f'No: la autorización MiCA de {bn} fue retirada el {fmt(e0["end"])} según ESMA. Datos a {dt}.']
     elif st == "pend":
         e0 = min((x for x in ents if x.get("pending")), key=lambda x: x["d"]); ver = ("v-neu", f"{nm} está autorizado, pero aún no puede operar: empieza el {esc(fmt(e0['d']))}")
         vtxt = f'Su sociedad <b>{esc(e0["l"])}</b> ({esc(C.get(e0["h"], e0["h"]))}) figura en el registro MiCA de ESMA con una autorización que empieza a aplicarse el <b>{esc(fmt(e0["d"]))}</b>. Hasta entonces no cuenta como proveedor activo.'
         a1 = f'Todavía no. {e0["l"]} figura en el registro MiCA de ESMA a {dt} con una autorización que empieza el {fmt(e0["d"])}; hasta esa fecha no puede prestar servicios cripto con ella.'
-        desc = f'{bn} ({e0["l"]}) está autorizado en el registro MiCA de ESMA, pero su autorización empieza el {fmt(e0["d"])}. Datos a {dt}.'
+        desc = [f'{bn} ({e0["l"]}) está autorizado en el registro MiCA de ESMA, pero su autorización empieza el {fmt(e0["d"])}. Datos a {dt}.',
+                f'{bn} está autorizado en el registro MiCA de ESMA, pero su autorización empieza el {fmt(e0["d"])}. Datos a {dt}.']
     elif st == "sin":
         e0 = act[0] if act else ents[0]; ver = ("v-no", f"{nm} tiene autorización MiCA, pero no consta para España")
         vtxt = f'Su sociedad <b>{esc(e0["l"])}</b> ({esc(C.get(e0["h"], e0["h"]))}) figura en el registro MiCA, pero España no aparece entre sus países notificados.'
         a1 = f'No consta. {e0["l"]} figura en el registro MiCA de ESMA a {dt}, pero España no está entre sus países notificados, por lo que no consta que pueda prestar servicios a residentes en España.'
-        desc = f'{bn} tiene autorización MiCA ({e0["l"]}), pero España no figura entre sus países notificados en el registro de ESMA a {dt}.'
+        desc = [f'{bn} tiene autorización MiCA ({e0["l"]}), pero España no figura entre sus países notificados en el registro de ESMA a {dt}.',
+                f'{bn} tiene autorización MiCA ({e0["l"]}), pero España no figura entre sus países notificados. Datos a {dt}.',
+                f'{bn} tiene autorización MiCA, pero España no figura entre sus países notificados. Datos a {dt}.']
     elif st == "auto":
         ver = ("v-neu", f"No aplica: {nm} es un monedero de autocustodia")
         vtxt = f'No hemos encontrado ninguna sociedad de {nm} en el registro MiCA de ESMA a {esc(dt)}. Un monedero de autocustodia, en el que solo tú controlas las claves, no presta un servicio cripto de MiCA y no necesita esa licencia. Si compras, vendes o canjeas dentro de la app, ese servicio lo presta un tercero que sí debe figurar en el registro con España.'
         a1 = f'{bn} es un monedero de autocustodia y no figura en el registro MiCA de ESMA a {dt}. El software de autocustodia, en el que solo tú controlas las claves, no es un servicio cripto de MiCA; las compras o canjes dentro de la app las presta un tercero que sí debe estar autorizado.'
-        desc = f'{bn} es un monedero de autocustodia: no figura en el registro MiCA de ESMA ({dt}) y no necesita licencia CASP. Qué comprobar si compras dentro de la app.'
+        desc = [f'{bn} es un monedero de autocustodia: no figura en el registro MiCA de ESMA ({dt}) y no necesita licencia CASP. Qué comprobar si compras dentro de la app.',
+                f'{bn} es un monedero de autocustodia: no figura en el registro MiCA de ESMA ({dt}) y no necesita licencia CASP.']
     elif st == "nocr":
         ver = ("v-neu", f"{nm} no tiene servicios cripto MiCA en el registro")
         vtxt = f'No hemos encontrado ninguna sociedad de {nm} en el registro MiCA de ESMA a {esc(dt)}: no ha notificado servicios cripto bajo MiCA. Si te ofrece comprar o custodiar criptoactivos, ese servicio no está autorizado bajo MiCA.'
         a1 = f'{bn} no figura en el registro MiCA de ESMA a {dt}: no ha notificado servicios de criptoactivos bajo MiCA. Si te ofrece cripto, ese servicio no está autorizado bajo MiCA.'
-        desc = f'{bn} no figura en el registro MiCA de ESMA a {dt}: sin servicios cripto MiCA notificados. Qué significa para usuarios en España.'
+        desc = [f'{bn} no figura en el registro MiCA de ESMA a {dt}: sin servicios cripto MiCA notificados. Qué significa para usuarios en España.',
+                f'{bn} no figura en el registro MiCA de ESMA a {dt}: sin servicios cripto MiCA notificados.']
     else:
         ver = ("v-no", f"No. {nm} no figura en el registro MiCA")
         vtxt = f'No hemos encontrado ninguna sociedad de {nm} en el registro de proveedores autorizados de ESMA a {esc(dt)}.'
         a1 = f'No consta. A {dt}, {bn} no figura en el registro de proveedores de servicios de criptoactivos autorizados de ESMA, por lo que no consta que pueda prestar servicios cripto en España bajo MiCA.'
-        desc = f'No: {bn} no figura en el registro MiCA de ESMA a {dt}. Qué significa para usuarios en España y cómo comprobarlo.'
+        desc = [f'No: {bn} no figura en el registro MiCA de ESMA a {dt}. Qué significa para usuarios en España y cómo comprobarlo.',
+                f'No: {bn} no figura en el registro MiCA de ESMA a {dt}. Qué significa para usuarios en España.',
+                f'No: {bn} no figura en el registro MiCA de ESMA a {dt}.']
     warn = "".join(f'<p class="pill no">En la lista de entidades no conformes de ESMA: {esc(w["l"])} ({esc(w["a"])})</p>' for w in b["warn"])
     qas = [(f"¿Está {bn} autorizado en España?", a1),
            ("¿Qué es la licencia MiCA?", "MiCA es el Reglamento (UE) 2023/1114. Desde el fin del periodo transitorio en España (1 de julio de 2026), para prestar servicios de criptoactivos a residentes en España hay que figurar en el registro MiCA con autorización vigente y España notificada, ya sea con autorización CASP (art. 59) o mediante notificación de una entidad financiera ya supervisada (art. 60).")]
@@ -663,8 +696,9 @@ for b in B:
 <section class="sec"><div class="sec-h"><h2>Comprueba otras marcas</h2><a href="../marcas.html">Ver todas →</a></div>{related(b)}</section>
 {newsletter("../")}</div>"""
     title = fit([f"¿Está {bn} autorizado en España? MiCA y CNMV", f"¿Está {bn} autorizado en España? Licencia MiCA", f"¿Está {bn} autorizado en España? MiCA", f"{bn}: ¿autorizado en España? MiCA", f"{bn} · MiCA España"])
-    LASTMOD[f'marca/{b["slug"]}.html'] = max([x.get("lu") or "" for x in ents] + [edm["rev"] if edm else ""]) or M["date"]
-    (S/"marca"/f'{b["slug"]}.html').write_text(page(title, clip(desc), body, 1, f'marca/{b["slug"]}.html', [faq(qas, max(M["date"], edm["rev"]) if edm else None), crumbs([("Inicio",""),("Marcas","marcas.html"),(bn,f'marca/{b["slug"]}.html')])], "article", cur="marcas"))
+    bmod = max(M["date"], edm["rev"] if edm else "")   # igual que dateModified del FAQPage
+    LASTMOD[f'marca/{b["slug"]}.html'] = bmod
+    (S/"marca"/f'{b["slug"]}.html').write_text(page(title, dfit(desc), body, 1, f'marca/{b["slug"]}.html', [faq(qas, bmod), crumbs([("Inicio",""),("Marcas","marcas.html"),(bn,f'marca/{b["slug"]}.html')])], "article", cur="marcas"))
 # ---- marcas index
 groups = {}
 for b in B: groups.setdefault(b["cat"], []).append(b)
@@ -673,7 +707,7 @@ tools = f'''<div class="tools" role="search"><label class="flt"><span class="sr"
 <div class="seg" role="group" aria-label="Filtrar por estado"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="ok" aria-pressed="false">Pueden operar ({nok})</button><button type="button" data-f="no" aria-pressed="false">Sin permiso ({len(B) - nok - nneu})</button><button type="button" data-f="neu" aria-pressed="false">No aplica ({nneu})</button></div><span class="cnt" id="mc" aria-live="polite"></span></div>'''
 mi = f"""<div class="wrap"><header class="ph"><p class="eyebrow">{len(B)} marcas · registro ESMA a {esc(fmt(M["date"]))}</p><h1>¿Qué plataformas cripto están autorizadas en España?</h1><p class="lede">Exchanges, brókers, neobancos, apps y monederos populares en España, con su estado en el registro MiCA.</p></header>{tools}
 """ + "".join(f'<section class="sec" style="margin:34px 0"><div class="sec-h"><h2>{esc(CATN.get(k, k))} <span class="muted" style="font-weight:600;font-size:.7em">{len(v)}</span></h2></div><div class="grid">' + "".join(bcard(x) for x in sorted(v, key=lambda x: x["b"].lower())) + '</div></section>' for k, v in groups.items()) + newsletter() + "</div>"
-(S/"marcas.html").write_text(page("Exchanges cripto autorizados en España: lista MiCA", clip(f"Estado en el registro MiCA de {len(B)} exchanges, brókers, neobancos y apps cripto populares en España: quién puede operar y quién no. Datos ESMA a {fmt(M['date'])}."), mi, 0, "marcas.html", [crumbs([("Inicio",""),("Marcas","marcas.html")])], cur="marcas"))
+(S/"marcas.html").write_text(page("Exchanges cripto autorizados en España: lista MiCA", dfit([f"Estado en el registro MiCA de {len(B)} exchanges, brókers, neobancos y apps cripto populares en España: quién puede operar y quién no. Datos ESMA a {fmt(M['date'])}.", f"Estado en el registro MiCA de {len(B)} exchanges, brókers, neobancos y apps cripto en España: quién puede operar y quién no. Datos ESMA a {fmt(M['date'])}."]), mi, 0, "marcas.html", [crumbs([("Inicio",""),("Marcas","marcas.html")])], cur="marcas"))
 # ---- lista completa de proveedores (enlaces rastreables a todas las fichas activas y retiradas)
 def pli(e, up=""):
     c, t, a = kind(e)
@@ -699,14 +733,9 @@ pv = f"""<div class="wrap narrow"><nav class="crumbs" aria-label="Migas"><a href
 {f'<section class="card" id="retiradas"><h2>Autorizaciones retiradas <span class="n">{len(RET)}</span></h2><ul class="ent">{"".join(pli(x) for x in sorted(RET, key=lambda x: x["n"].lower()))}</ul></section>' if RET else ""}
 <p class="muted">Fuente: registro provisional MiCA de <a href="{ESMA_URL}" {EXT}>ESMA</a> (CASPS.csv), actualizado el {esc(fmt(M["date"]))}. La base legal (Art. 59 o 60) es el dato oficial de ESMA cuando lo publica; si no, una inferencia explicada en la <a href="metodologia.html">metodología</a>. Confirma siempre en ESMA y en la <a href="{CNMV_URL}" {EXT}>CNMV</a>.</p>
 {newsletter()}</div>"""
-(S/"proveedores.html").write_text(page("Proveedores cripto autorizados en España: lista MiCA (CASP)", clip(f"Lista de los {M['es']} proveedores de criptoactivos (CASP) que pueden operar en España según el registro MiCA de ESMA: {len(P_ES)} con sede en España y {len(P_PASS)} con pasaporte. Datos a {fmt(M['date'])}."),
+(S/"proveedores.html").write_text(page("Proveedores cripto autorizados en España: lista MiCA (CASP)", dfit([f"Lista de los {M['es']} proveedores de criptoactivos (CASP) que pueden operar en España según el registro MiCA de ESMA: {len(P_ES)} con sede en España y {len(P_PASS)} con pasaporte. Datos a {fmt(M['date'])}.", f"Los {M['es']} proveedores (CASP) que pueden operar en España según el registro MiCA de ESMA: {len(P_ES)} con sede en España y {len(P_PASS)} con pasaporte. Datos a {fmt(M['date'])}."]),
     pv, 0, "proveedores.html", [crumbs([("Inicio",""),("Proveedores","proveedores.html")])], cur="proveedores"))
 # ---- páginas por país de origen (hubs rastreables: portada → país → ficha)
-PAGES_REV = "2026-10-27"   # último cambio relevante de plantilla en fichas y países (resumen, enlaces): cuenta para lastmod
-def flm(e):
-    ds = [e.get("lu") or "", FIRST.get(e["slug"], ""), PAGES_REV] + [x for x in (e.get("d"), e.get("end")) if x and x <= _TD]
-    if REAP.get(e["slug"]): ds.extend(b for _, b in REAP[e["slug"]])
-    return max(ds)
 HUBLM = {}
 for h in HUBS:
     L = BYH[h]; hs = C.get(h, h); st = hstats(h); cs_ = cslug(h)
@@ -736,10 +765,15 @@ for h in HUBS:
 <section class="card"><h2>Otros países</h2>{cgrid("../")}</section>
 <p class="muted">Fuente: registro provisional MiCA de <a href="{ESMA_URL}" {EXT}>ESMA</a> (CASPS.csv), actualizado el {esc(fmt(M["date"]))}. Qué significa cada etiqueta: <a href="../guia-mica.html">guía MiCA</a> y <a href="../metodologia.html">metodología</a>.</p></div>"""
     title = fit([f"Proveedores cripto MiCA en {hs}: acceso a España", f"Proveedores cripto MiCA en {hs}", f"Cripto MiCA · {hs}"])
-    desc = clip(f"Los {st['act']} proveedores de criptoactivos con sede en {hs} en el registro MiCA de ESMA: {st['es']} pueden operar en España. Supervisor, licencias y notificaciones. Datos a {fmt(M['date'])}.")
+    _a, _e, _d = st["act"], st["es"], fmt(M["date"])
+    if _a == 0: _lead, _res = f"Ningún proveedor de criptoactivos con sede en {hs} figura activo en el registro MiCA de ESMA", ""
+    else:
+        _lead = (f"Los {_a} proveedores" if _a != 1 else "El único proveedor") + f" de criptoactivos con sede en {hs} en el registro MiCA de ESMA"
+        _res = ": " + ("ninguno puede" if _e == 0 and _a > 1 else "no puede" if _e == 0 else "todos pueden" if _e == _a and _a > 1 else "puede" if _e == 1 and _a == 1 else "1 puede" if _e == 1 else f"{_e} pueden") + " operar en España"
+    desc = dfit([f"{_lead}{_res}. Supervisor, licencias y notificaciones. Datos a {_d}.", f"{_lead}{_res}. Datos a {_d}."])
     (S/"pais").mkdir(exist_ok=True)
     (S/"pais"/f"{cs_}.html").write_text(page(title, desc, body, 1, f"pais/{cs_}.html", [crumbs([("Inicio",""),("Proveedores","proveedores.html"),(hs,f"pais/{cs_}.html")])]))
-    HUBLM[f"pais/{cs_}.html"] = max(flm(x) for x in L)
+    HUBLM[f"pais/{cs_}.html"] = max([M["date"]] + [flm(x) for x in L])   # la página muestra «Registro ESMA a {M["date"]}»
 # ---- guía MiCA (solo hechos verificados en fuentes oficiales citadas; revisada el GUIDE_REV)
 GUIDE_REV = "2026-10-17"
 CNMV_MICA = "https://www.cnmv.es/portal/mica/regulacion-criptoactivos?lang=es"
@@ -818,11 +852,11 @@ if _cn and urllib.parse.urlsplit(BASE).hostname == _cn: (S/"CNAME").write_text(_
 elif (S/"CNAME").exists(): (S/"CNAME").unlink()
 (S/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 # sitemaps: índice (sitemap.xml) con dos hijos para seguir la indexación por separado en Search Console.
-# lastmod = fecha real del último cambio de datos de cada página (ESMA «última actualización», inicio/fin ya alcanzados,
-# alta en nuestro historial) o del último cambio relevante de plantilla (PAGES_REV), nunca la fecha del build.
+# lastmod = la misma fecha que muestra cada página (dateModified en /p/ y /marca/; «Registro ESMA a …» en /pais/): la del
+# último fichero de ESMA (o un cambio posterior de contenido o plantilla), nunca la fecha del build.
 MAIN = [("", "1.0", "daily", M["date"]), ("marcas.html", "0.9", "weekly", M["date"]), ("proveedores.html", "0.9", "weekly", M["date"]), ("cambios.html", "0.8", "weekly", M["date"]), ("guia-mica.html", "0.7", "monthly", max(GUIDE_REV, M["date"])), ("metodologia.html", "0.4", "monthly", M["date"]), ("aviso-legal.html", "0.1", "yearly", LEGAL_UPDATED["aviso-legal.html"]), ("privacidad.html", "0.1", "yearly", LEGAL_UPDATED["privacidad.html"])] \
      + [(u, "0.8", "weekly", lm) for u, lm in sorted(HUBLM.items())] + [(f'marca/{b["slug"]}.html', "0.8", "weekly", LASTMOD.get(f'marca/{b["slug"]}.html', M["date"])) for b in B]
-FICHAS = [(f'p/{e["slug"]}.html', "0.6", "weekly", flm(e)) for e in sorted(E, key=lambda x: x["slug"])]
+FICHAS = [(f'p/{e["slug"]}.html', "0.6", "weekly", fmod(e)) for e in sorted(E, key=lambda x: x["slug"])]
 def urlset(L): return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f, lm in L) + "</urlset>\n"
 SMAPS = [("sitemap-paginas.xml", MAIN), ("sitemap-fichas.xml", FICHAS)]
 for f in S.glob("sitemap*.xml"): f.unlink()
