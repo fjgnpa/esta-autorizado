@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""El README y las fechas legales tienen que coincidir con la configuración.
+"""El README, el titular de la newsletter y las fechas legales tienen que coincidir con la configuración.
 
 La web canónica sale de data/config.json y el calendario de
 .github/workflows/pages.yml. La fecha de aviso legal y de privacidad sale de
@@ -48,6 +48,19 @@ def check_readme(readme, config, workflow):
     return errs
 
 
+def check_register_cadence(build_src, workflow):
+    """El titular de la newsletter sigue el cron. «cada lunes» se quedó al pasar a lunes y jueves."""
+    m = re.search(r'cron:\s*"([^"]+)"', workflow)
+    days = set((m.group(1).split()[-1] if m else "").split(","))
+    if {"1", "4"} <= days and re.search(r"<h2>Los cambios del registro, cada lunes</h2>", build_src):
+        return [
+            "scripts/build_site.py: newsletter() dice «Los cambios del registro, cada lunes». "
+            ".github/workflows/pages.yml refresca los lunes y los jueves (cron con los días 1 y 4, desde 6f96460). "
+            "El titular tiene que ser «Los cambios del registro, cada lunes y jueves»."
+        ]
+    return []
+
+
 def check_legal_source(src):
     """La fecha visible y el lastmod del sitemap salen de LEGAL_UPDATED."""
     errs = []
@@ -90,11 +103,11 @@ def main():
     config = json.loads((ROOT / "data/config.json").read_text())
     workflow = (ROOT / ".github/workflows/pages.yml").read_text()
     src = (ROOT / "scripts/build_site.py").read_text()
-    errs = check_readme(readme, config, workflow) + check_legal_source(src)
+    errs = check_readme(readme, config, workflow) + check_register_cadence(src, workflow) + check_legal_source(src)
     if errs:
         sys.stderr.write("hechos desfasados:\n" + "\n".join(f"- {e}" for e in errs) + "\n")
         return 1
-    print("hechos: README y fechas legales coinciden")
+    print("hechos: README, newsletter y fechas legales coinciden")
     return 0
 
 

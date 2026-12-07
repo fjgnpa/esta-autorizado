@@ -161,7 +161,7 @@ def page(title, desc, body, depth=0, path="", ld=None, otype="website", cur="", 
 def newsletter(up=""):
     sub = safe_url(CFG.get("beehiivSubscribeUrl"))
     if not sub: return ""
-    return f'''<section class="news card" id="newsletter"><div><span class="news-ic">{ICON["mail"]}</span><h2>Los cambios del registro, cada lunes</h2><p class="muted">Altas, bajas, retiradas y quién gana o pierde el permiso para operar en España. Un correo, sin ruido.</p>
+    return f'''<section class="news card" id="newsletter"><div><span class="news-ic">{ICON["mail"]}</span><h2>Los cambios del registro, cada lunes y jueves</h2><p class="muted">Altas, bajas, retiradas y quién gana o pierde el permiso para operar en España. Un correo, sin ruido.</p>
 <ul class="news-pts"><li>{ICON["check"]}Gratis</li><li>{ICON["check"]}Un correo a la semana</li><li>{ICON["check"]}Baja en un clic</li></ul></div>
 <div class="news-r"><a class="btn btn-lg" href="{esc(sub)}" target="_blank" rel="noopener noreferrer">Suscribirme gratis{ICON["ext"]}</a>
 <p class="news-legal">Se abre la página de suscripción de Beehiiv en una pestaña nueva: esta web no carga nada de Beehiiv ni recoge tu correo. Allí Beehiiv trata tu dirección como encargado del tratamiento. Más información en la <a href="{up}privacidad.html">política de privacidad</a>.</p></div></section>'''
