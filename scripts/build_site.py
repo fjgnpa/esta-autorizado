@@ -3,6 +3,7 @@
 SITE_BASE (variable de entorno) o data/config.json → useCustomDomain decide la URL canónica."""
 import json, pathlib, html, shutil, hashlib, re, os, unicodedata, base64, datetime, urllib.parse
 from entity_key import same_provider
+from slug import slugify
 R = pathlib.Path(__file__).resolve().parent.parent; S = R/"site"
 CFG = json.load(open(R/"data/config.json"))
 BASE = (os.environ.get("SITE_BASE") or "").strip() or (CFG.get("siteBaseCustom") if CFG.get("useCustomDomain") else CFG.get("siteBaseGithub")) or "https://fjgnpa.github.io/esta-autorizado/"
@@ -170,9 +171,6 @@ def newsbox():
     sub = safe_url(CFG.get("beehiivSubscribeUrl"))
     if not sub: return ""
     return f'''<aside class="news news-sm card" aria-label="Newsletter"><span class="news-ic">{ICON["mail"]}</span><p><strong>¿Quieres saber cuándo cambia el registro?</strong> Te escribimos cuando ESMA publica altas y bajas. Gratis, sin publicidad.</p><a class="btn" href="{esc(sub)}" target="_blank" rel="noopener noreferrer" aria-label="Suscribirme (se abre en una pestaña nueva)">Suscribirme{ICON["ext"]}</a></aside>'''
-def slugify(x):
-    x = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", x).strip("-")
 STMAP = {"autocustodia": "auto", "sincripto": "nocr"}
 for b in B:
     b["slug"] = slugify(b["b"]); ents_ = [bySlug[x] for x in b["e"]]
