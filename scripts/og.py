@@ -54,12 +54,16 @@ def find_renderer():
     return None, None, None
 
 
+# Sin suavizado LCD (subpíxel): en los runners de GitHub Chromium lo activa y los bordes de las cifras
+# salen con franjas de color que, al pasar a la paleta de la base, se vuelven azules.
+RENDER_ARGS = ["--disable-lcd-text"]
+
 _PW_SNIPPET = r"""
 import sys
 from playwright.sync_api import sync_playwright
 src, dst = sys.argv[1], sys.argv[2]
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
+    b = p.chromium.launch(args=["--disable-lcd-text"]); pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
     pg.goto(src); pg.wait_for_timeout(600); pg.screenshot(path=dst); b.close()
 """
 
@@ -76,7 +80,7 @@ def render(html, dst, root=R):
         if kind == "python":
             subprocess.run([exe, "-c", _PW_SNIPPET, tmp.as_uri(), str(dst)], check=True, capture_output=True)
         else:
-            subprocess.run([exe, "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1200,630",
+            subprocess.run([exe] + RENDER_ARGS + ["--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1200,630",
                             "--virtual-time-budget=3000", f"--screenshot={dst}", tmp.as_uri()], check=True, capture_output=True)
     finally:
         tmp.unlink(missing_ok=True)
