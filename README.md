@@ -32,7 +32,7 @@ Web: https://registromica.es/
 - Dominios: los de la web del registro ESMA; para marcas sin web en el registro, `data/brand_domains.json` (verificados en su portada o anotados con `verifiedManual`). Para forzar monograma: `"overrides": {"Marca o slug": null}` en `data/logos.json`.
 - La web no enlaza a terceros para logos ni tipografía (Inter, SIL OFL, en `site/assets/fonts/`).
 - Analítica: GoatCounter sin cookies (`registromica.goatcounter.com`), script versionado `count.v5.js` con SRI y CSP limitada a `gc.zgo.at` (script) y `registromica.goatcounter.com` (connect/img). Constantes `GC_*` en `scripts/build_site.py`.
-- Marca y favicons: `/tmp/pwv/bin/python scripts/brand_assets.py`; imagen OG: `/tmp/pwv/bin/python scripts/og.py` (necesitan Playwright, se ejecutan a mano).
+- Marca y favicons: `/tmp/pwv/bin/python scripts/brand_assets.py`; imagen OG: `scripts/og.py` la regenera sola al final de `scripts/build_site.py` en cada build/refresco (necesita Playwright 1.65.3; copia solo los rectángulos de las tres cifras sobre `scripts/og-base.png`, el diseño publicado el 17/10/2026).
 - Capturas: `/tmp/pwv/bin/python scripts/screens.py` con el sitio servido en `localhost:8765` → `screens/v3-*.png`.
 
 ## Fuentes y atribución
