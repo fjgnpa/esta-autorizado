@@ -31,12 +31,4 @@ jobs:
           pip install --only-binary=:all: "playwright==1.65.3"
           python3 -m playwright install --with-deps chromium-headless-shell
       - name: Ejecutar pruebas y validaciones
-        env:
-          OG_DEBUG_OUT: /tmp/og-ci.png
         run: python3 -m unittest discover -s tests -v
-      - name: Guardar la imagen OG regenerada (diagnóstico)
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: og-ci
-          path: /tmp/og-ci.png

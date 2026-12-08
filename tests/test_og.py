@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Imagen OG (site/assets/og.png): sus tres cifras deben ser las de data/build.json y site/meta.json."""
-import json, os, re, shutil, sys, tempfile, unittest
+import json, re, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,9 +52,6 @@ class ImageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             fresh = Path(td) / "og.png"
             self.assertTrue(og.build_og(out=fresh, strict=True))
-            import os
-            if os.environ.get("OG_DEBUG_OUT"):
-                shutil.copy(fresh, os.environ["OG_DEBUG_OUT"])
             self.assertEqual(fresh.read_bytes(), (ROOT / "site/assets/og.png").read_bytes(),
                              "site/assets/og.png no coincide con la imagen generada con las cifras actuales")
 
