@@ -19,5 +19,15 @@ jobs:
           python-version: "3.12"
       - name: Instalar pdftotext
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Pillow (imagen OG)
+        run: pip install --only-binary=:all: "pillow>=11,<13"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.65.3-chromium-headless-shell-ubuntu-24.04
+      - name: Playwright 1.65.3 + Chromium headless shell (imagen OG)
+        run: |
+          pip install --only-binary=:all: "playwright==1.65.3"
+          python3 -m playwright install --with-deps chromium-headless-shell
       - name: Ejecutar pruebas y validaciones
         run: python3 -m unittest discover -s tests -v

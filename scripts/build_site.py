@@ -864,3 +864,6 @@ for fn, L in SMAPS: (S/fn).write_text(urlset(L))
 (S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<sitemap><loc>{esc(BASE + fn)}</loc><lastmod>{max(x[3] for x in L)}</lastmod></sitemap>\n" for fn, L in SMAPS) + "</sitemapindex>\n")
 nl = sum(1 for b in B if lgfile(linfo("brands", b["b"]))); ne = sum(1 for e in E if lgfile(linfo("ents", e["slug"])))
 print("site:", len(E), "fichas,", len(GONE), "bajas,", len(B), "marcas · logos:", nl, "marcas,", ne, "fichas · BASE", BASE)
+# ---- imagen OG (og:image): cifras de la fila inferior desde data/build.json, en cada build/refresco
+import og
+og.build_og()
