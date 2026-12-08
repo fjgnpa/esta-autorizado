@@ -43,7 +43,8 @@ jobs:
           pip install --only-binary=:all: "pillow>=11,<13" || echo "sin Pillow: se mantienen los logos en caché"
       - name: Pillow (imagen OG)
         if: github.event_name == 'push'
-        run: pip install --only-binary=:all: "pillow>=11,<13"
+        run: |
+          pip install --only-binary=:all: "pillow>=11,<13"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
