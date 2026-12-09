@@ -306,5 +306,15 @@
     }
    }
   }
+ },
+ "notices": {
+  "kucoin": {
+   "brand": "KuCoin",
+   "text": "Aviso: el 07/12/2026 la FMA austriaca anunció una decisión de urgencia que prohíbe a KuCoin EU Exchange GmbH continuar su actividad con efecto inmediato. KuCoin EU la recurrió el 03/12/2026 y sostiene que no es firme. El registro MiCA de ESMA a 03/12/2026 todavía incluye a KuCoin EU Exchange GmbH como autorizada, con España entre sus países.",
+   "link": {
+    "t": "Comunicado de la FMA",
+    "u": "https://www.fma.gv.at/en/announcement-fma-prohibits-kucoin-eu-exchange-gmbh-from-conducting-business-due-to-organisational-measures-to-be-implemented-regarding-the-observance-of-eu-sanctions-measures/"
+   }
+  }
  }
 }

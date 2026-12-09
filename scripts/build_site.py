@@ -557,6 +557,14 @@ try: ED = json.load(open(R/"data/editorial.json"))
 except Exception: ED = {"brands": {}}
 try: CNMV_TXT = (R/"data/sources/cnmv.txt").read_text(encoding="utf-8", errors="ignore").upper()
 except Exception: CNMV_TXT = ""
+# avisos editoriales por marca (data/editorial.json → "notices", clave = slug de la marca): texto revisado a mano, se muestra
+# justo debajo del veredicto; no cambia el estado que sale del registro de ESMA
+def brand_notice(slug):
+    n = (ED.get("notices") or {}).get(slug)
+    if not n: return ""
+    lk = n.get("link") or {}; u = safe_url(lk.get("u"))
+    link = f' <a href="{esc(u)}" {EXT}>[{esc(lk.get("t"))}]</a>' if u and lk.get("t") else ""
+    return f'<aside class="ed-note" role="note">{esc(n["text"])}{link}</aside>'
 CNMV_PDF = "https://www.cnmv.es/Docportal/Proveedores-Servicios-Criptoactivos/Listado_ProveedoresCriptoactivos.pdf"
 CNMV_WARN = "https://www.cnmv.es/portal/advertencias?lang=es"
 EDK = {"datos": "datos del", "doc": "documento del", "consulta": "consultado el"}
@@ -689,7 +697,7 @@ for b in B:
 <section class="phead card"{f' style="--brand:{bc}"' if bc else ""}>{blogo(b, "lg", "../", True)}<div><p class="eyebrow">{esc(CATN.get(b["cat"], b["cat"]))} · registro ESMA a {esc(dt)}{f' · revisado el <time datetime="{esc(edm["rev"])}">{esc(fmt(edm["rev"]))}</time>' if edm else ""}</p><h1>¿Está {nm} autorizado en España?</h1>
 <div class="pills">{pills}</div></div></section>
 {verdict(ver[0], ver[1], vtxt, (('<p class="muted" style="margin-top:.5em">'+esc(b["note"])+'</p>') if b["note"] else "") + warn)}
-{edh}
+{(notice + chr(10)) if (notice := brand_notice(b["slug"])) else ""}{edh}
 {('<section class="card"><h2>Sociedades en el registro <span class="n">'+str(len(ents))+'</span></h2><div class="ent-list">' + entl + '</div></section>') if ents else ''}
 <section class="card"><h2>Preguntas frecuentes</h2>{faqh}<p class="muted" style="margin-top:14px">Más contexto en la <a href="../guia-mica.html">guía MiCA para España</a> y en la <a href="../proveedores.html">lista completa de proveedores</a>.</p></section>
 <section class="card"><h2>Fuente del mapeo</h2><p>{esc(b["src"])}. Registro de ESMA a {esc(dt)}, comprobado el {esc(fmt(CHECKED))}.</p><p class="muted">Confirma siempre en <a href="{ESMA_URL}" {EXT}>ESMA</a> y en la <a href="{CNMV_URL}" {EXT}>CNMV</a>.</p></section>
