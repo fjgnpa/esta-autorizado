@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -1615,6 +1615,16 @@
    "color": null,
    "status": "ok"
   },
+  "pepperstone-eu-limited": {
+   "domain": "pepperstone.com",
+   "from": "registro ESMA (web)",
+   "logo": "pepperstone-com.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#1872fb",
+   "status": "ok"
+  },
   "invity-finance-s-r-o": {
    "domain": "invity.io",
    "from": "registro ESMA (web)",
@@ -3085,6 +3095,36 @@
    "color": "#577d9f",
    "status": "ok"
   },
+  "raiffeisenbank-main-spessart-eg": {
+   "domain": "raiba-msp.de",
+   "from": "registro ESMA (web)",
+   "logo": "raiba-msp-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "volksbank-rhein-lippe-eg": {
+   "domain": "volksbank-rhein-lippe.de",
+   "from": "registro ESMA (web)",
+   "logo": "volksbank-rhein-lippe-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "volksbank-thringen-mitte-eg": {
+   "domain": "volksbank-thueringen-mitte.de",
+   "from": "registro ESMA (web)",
+   "logo": "volksbank-thueringen-mitte-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#487498",
+   "status": "ok"
+  },
   "penning-financial-services-aps": {
    "domain": "penning.io",
    "from": "registro ESMA (web)",
@@ -4335,6 +4375,16 @@
    "color": "#fec308",
    "status": "ok"
   },
+  "uab-miqa": {
+   "domain": "miqa.lt",
+   "from": "registro ESMA (web)",
+   "logo": null,
+   "mode": null,
+   "lowres": null,
+   "light": null,
+   "color": null,
+   "status": "monogram"
+  },
   "clearstream-banking-s-a": {
    "domain": "clearstream.com",
    "from": "registro ESMA (web)",
@@ -4755,7 +4805,7 @@
    "color": "#8643fd",
    "status": "ok"
   },
-  "zap-strike-europe-limited": {
+  "zap-strike-europe-limited-2": {
    "domain": "strike.me",
    "from": "registro ESMA (web)",
    "logo": "strike-me.png",
@@ -5133,6 +5183,16 @@
    "lowres": false,
    "light": false,
    "color": "#f95312",
+   "status": "ok"
+  },
+  "hillgate-finance-b-v": {
+   "domain": "hillgate.com",
+   "from": "registro ESMA (web)",
+   "logo": "hillgate-com.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#10274b",
    "status": "ok"
   },
   "ak-jensen-norway-as": {
@@ -6969,7 +7029,7 @@
   },
   "capricorn-capital.de": {
    "domain": "capricorn-capital.de",
-   "checked": "2026-11-09",
+   "checked": "2026-12-10",
    "home": null,
    "ids": [],
    "status": "monogram",
@@ -9135,6 +9195,28 @@
    "light": false,
    "lowres": true
   },
+  "hillgate.com": {
+   "domain": "hillgate.com",
+   "checked": "2026-12-10",
+   "home": "https://www.hillgate.com/",
+   "ids": [
+    "Hillgate Finance - Borderless Money. No Fluff.",
+    "Hillgate Finance",
+    "Hillgate Finance - Borderless Money. No Fluff."
+   ],
+   "status": "ok",
+   "file": "hillgate-com.png",
+   "src": "apple-touch-icon",
+   "url": "https://www.hillgate.com/apple-icon.png?apple-icon.0m-1tab516tsi.png",
+   "orig": [
+    180,
+    180
+   ],
+   "mode": "full",
+   "color": "#10274b",
+   "light": false,
+   "lowres": false
+  },
   "hodli.com": {
    "domain": "hodli.com",
    "checked": "2026-10-17",
@@ -10263,6 +10345,16 @@
    "light": false,
    "lowres": false
   },
+  "miqa.lt": {
+   "domain": "miqa.lt",
+   "checked": "2026-12-10",
+   "home": "https://miqa.lt/",
+   "ids": [
+    "Miqa — Your gateway to digital asset payments"
+   ],
+   "status": "monogram",
+   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
+  },
   "mlp.de": {
    "domain": "mlp.de",
    "checked": "2026-10-17",
@@ -11136,6 +11228,27 @@
    "light": false,
    "lowres": false
   },
+  "pepperstone.com": {
+   "domain": "pepperstone.com",
+   "checked": "2026-12-10",
+   "home": "https://pepperstone.com/en-au",
+   "ids": [
+    "Australia's leading online forex and CFD broker | Pepperstone",
+    "Pepperstone"
+   ],
+   "status": "ok",
+   "file": "pepperstone-com.png",
+   "src": "manifest",
+   "url": "https://pepperstone.com/pepperstone-assets/android-chrome-512x512.png",
+   "orig": [
+    512,
+    512
+   ],
+   "mode": "pad",
+   "color": "#1872fb",
+   "light": false,
+   "lowres": false
+  },
   "phantom.com": {
    "domain": "phantom.com",
    "checked": "2026-10-17",
@@ -11379,6 +11492,27 @@
    "mode": "full",
    "color": null,
    "light": false,
+   "lowres": false
+  },
+  "raiba-msp.de": {
+   "domain": "raiba-msp.de",
+   "checked": "2026-12-10",
+   "home": "https://www.raiba-msp.de/",
+   "ids": [
+    "Startseite Ihrer Raiffeisenbank Main-Spessart eG - Raiffeisenbank Main-Spessart eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "raiba-msp-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/favicon-9",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
    "lowres": false
   },
   "raiba-rehling.de": {
@@ -13478,6 +13612,48 @@
    ],
    "mode": "full",
    "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
+  "volksbank-rhein-lippe.de": {
+   "domain": "volksbank-rhein-lippe.de",
+   "checked": "2026-12-10",
+   "home": "https://www.volksbank-rhein-lippe.de/",
+   "ids": [
+    "Startseite - Volksbank Rhein-Lippe eG",
+    "Startseite"
+   ],
+   "status": "ok",
+   "file": "volksbank-rhein-lippe-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/favicon-9",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
+  "volksbank-thueringen-mitte.de": {
+   "domain": "volksbank-thueringen-mitte.de",
+   "checked": "2026-12-10",
+   "home": "https://www.volksbank-thueringen-mitte.de/",
+   "ids": [
+    "Startseite Ihrer Volksbank Thüringen Mitte eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "volksbank-thueringen-mitte-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/Favicon-Volksbank_124_64-1",
+   "orig": [
+    96,
+    96
+   ],
+   "mode": "full",
+   "color": "#487498",
    "light": true,
    "lowres": false
   },
