@@ -2,6 +2,10 @@
  "_doc": "Fichas editoriales de las marcas más buscadas. Solo hechos comprobados en fuentes primarias (ESMA, CNMV, supervisor de origen, página legal de la empresa). El estado MiCA, la fecha y el supervisor salen siempre de los datos de ESMA (build.json); aquí solo va lo que no está en el registro. Si un dato no se puede verificar, no se pone. Revisa 'reviewed' al editar.",
  "reviewed": "2026-10-24",
  "cnmvListDate": "2026-11-30",
+ "leiAliases": {
+  "_doc": "LEI corregido por ESMA -> LEI anterior de la misma sociedad. La clave de ficha usa el LEI anterior, así que la URL, la primera aparición y el historial de cambios no se parten en una baja y un alta.",
+  "984500457TAB0A3BZ224": "984500457TABOA3BZ224"
+ },
  "brands": {
   "Binance": {
    "contract": {
@@ -310,7 +314,7 @@
  "notices": {
   "kucoin": {
    "brand": "KuCoin",
-   "text": "Aviso: el 07/12/2026 la FMA austriaca anunció una decisión de urgencia que prohíbe a KuCoin EU Exchange GmbH continuar su actividad con efecto inmediato. KuCoin EU la recurrió el 03/12/2026 y sostiene que no es firme. El registro MiCA de ESMA a 03/12/2026 todavía incluye a KuCoin EU Exchange GmbH como autorizada, con España entre sus países.",
+   "text": "Aviso: el 07/12/2026 la FMA austriaca anunció una decisión de urgencia que prohíbe a KuCoin EU Exchange GmbH continuar su actividad con efecto inmediato. KuCoin EU la recurrió el 03/12/2026 y sostiene que no es firme. El registro MiCA de ESMA a 10/12/2026 todavía incluye a KuCoin EU Exchange GmbH como autorizada, con España entre sus países.",
    "link": {
     "t": "Comunicado de la FMA",
     "u": "https://www.fma.gv.at/en/announcement-fma-prohibits-kucoin-eu-exchange-gmbh-from-conducting-business-due-to-organisational-measures-to-be-implemented-regarding-the-observance-of-eu-sanctions-measures/"
