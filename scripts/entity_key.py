@@ -2,7 +2,9 @@
 """Identidad de un proveedor entre instantáneas del registro.
 
 La clave de ficha (record_key) sigue siendo el LEI tal como viene, o el nombre si no hay LEI:
-así data/slugs.json no cambia. Para saber si dos filas son el mismo proveedor se usa
+así data/slugs.json no cambia. Si ESMA corrige un LEI por otro distinto (p. ej. una letra O
+por un cero), data/editorial.json → «leiAliases» dice que el LEI nuevo es la misma sociedad
+que el anterior: la clave usa el LEI anterior. Para saber si dos filas son el mismo proveedor se usa
 same_provider: un LEI reparado (dígito de más o de menos, un punto final, o el código
 vacío con el mismo nombre y el mismo país) no es una baja ni un alta. El sufijo
 S.L.U., S.L. o S.A. no parte el nombre. Si varias filas comparten clave, se empareja
@@ -16,8 +18,35 @@ def legal_name(x):
 def home_state(x):
     return (x.get("homeState") or x.get("h") or "").strip().upper()
 
+def _load_lei_aliases():
+    """data/editorial.json → «leiAliases»: LEI corregido por ESMA → LEI anterior de la misma sociedad."""
+    import json, pathlib
+    p = pathlib.Path(__file__).resolve().parent.parent / "data" / "editorial.json"
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8")).get("leiAliases") or {}
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for k, v in raw.items():
+        if k.startswith("_") or not isinstance(v, str):
+            continue
+        k, v = k.strip().upper(), v.strip().upper()
+        if k and v and k != v:
+            out[k] = v
+    return out
+
+LEI_ALIASES = _load_lei_aliases()
+
+def canonical_lei(lei):
+    """LEI de la sociedad tras aplicar los alias (sigue la cadena, sin bucles)."""
+    seen = set()
+    while lei in LEI_ALIASES and lei not in seen:
+        seen.add(lei)
+        lei = LEI_ALIASES[lei]
+    return lei
+
 def raw_lei(x):
-    return (x.get("lei") or "").strip().upper()
+    return canonical_lei((x.get("lei") or "").strip().upper())
 
 def norm_name(s):
     return re.sub(r"\s+", " ", str(s or "").replace("\xa0", " ")).strip().lower()

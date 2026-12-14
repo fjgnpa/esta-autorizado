@@ -41,6 +41,18 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils
           pip install --only-binary=:all: "pillow>=11,<13" || echo "sin Pillow: se mantienen los logos en caché"
+      - name: Pillow (imagen OG)
+        if: github.event_name == 'push'
+        run: |
+          pip install --only-binary=:all: "pillow>=11,<13"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.65.3-chromium-headless-shell-ubuntu-24.04
+      - name: Playwright 1.65.3 + Chromium headless shell (imagen OG con las cifras actuales)
+        run: |
+          pip install --only-binary=:all: "playwright==1.65.3"
+          python3 -m playwright install --with-deps chromium-headless-shell
       - name: Refrescar datos (ESMA, BCE, CNMV), validar y generar sitio
         id: refresh
         if: github.event_name != 'push'
