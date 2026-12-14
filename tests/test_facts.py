@@ -23,8 +23,10 @@ class FactsTests(unittest.TestCase):
     def test_current_readme_and_legal_dates_pass(self):
         config = json.loads((ROOT / "data/config.json").read_text())
         workflow = (ROOT / ".github/workflows/pages.yml").read_text()
+        src = (ROOT / "scripts/build_site.py").read_text()
         errs = facts.check_readme((ROOT / "README.md").read_text(), config, workflow)
-        errs += facts.check_legal_source((ROOT / "scripts/build_site.py").read_text())
+        errs += facts.check_register_cadence(src, workflow)
+        errs += facts.check_legal_source(src)
         self.assertEqual(errs, [])
 
     def test_old_readme_is_rejected(self):
@@ -37,6 +39,15 @@ class FactsTests(unittest.TestCase):
         self.assertIn("deploy/CNAME", text)
         self.assertIn("lunes y jueves", text)
         self.assertGreaterEqual(len(errs), 3)
+
+    def test_old_newsletter_monday_only_is_rejected(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text()
+        old = '<h2>Los cambios del registro, cada lunes</h2>'
+        errs = facts.check_register_cadence(old, workflow)
+        text = "\n".join(errs)
+        self.assertIn("lunes y jueves", text)
+        self.assertIn("6f96460", text)
+        self.assertIn("newsletter()", text)
 
     def test_old_privacidad_lastmod_is_rejected(self):
         errs = facts.check_legal_source(OLD_LEGAL)
