@@ -5,11 +5,12 @@ CNMV listado PDF; cryptocodes.eu. Uso: python3 scripts/refresh.py [--offline] [-
 --force acepta cambios que los controles de cordura bloquean; --allow-fallback publica datos de CASP Tracker si ESMA falla.
 Las fuentes de clasificación (BCE MFI, registro ESMA MiFID/AIFM/UCITS, CNMV) son obligatorias: si faltan o no se leen, incluso en
 --offline se intenta descargarlas una vez y, si no se puede, se aborta antes de escribir nada (nunca se publica una clasificación degradada)."""
-import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil, hashlib
+import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil
 from bad_dates import duplicate_message, remember
 from brands_match import resolve_brands, format_unresolved, validate_brands_schema
 from cnmv_text import extract as cnmv_extract
 from entity_key import record_key, same_provider, diff_providers, identity_churn
+from slug import slugify
 R = pathlib.Path(__file__).resolve().parent.parent
 D, SRC, SNAP, SITE = R/"data", R/"data/sources", R/"data/snapshots", R/"site"
 for p in (SRC, SNAP, SITE): p.mkdir(parents=True, exist_ok=True)
@@ -329,9 +330,6 @@ def heuristic(e):
     if cat: return "incierto", "baja", f"LEI en la lista del BCE como «{cat}» (p. ej. entidad de dinero electrónico): vía no determinable", "ECB"
     return "art59", "media", "No figura como banco (BCE) ni como empresa de inversión/gestora (ESMA): solo puede operar con autorización CASP (Art. 59)", "ESMA"
 # ---------- 3. Modelo ----------
-def slugify(s, salt=""):
-    t = re.sub(r"[^a-z0-9]+", "-", s.lower().encode("ascii", "ignore").decode()).strip("-")
-    return t or "e-" + hashlib.md5((salt or s or "x").encode()).hexdigest()[:8]
 SLUGS = D/"slugs.json"
 slugmap = json.loads(SLUGS.read_text()) if SLUGS.exists() else {}
 def slug_for(x):
