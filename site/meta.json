@@ -1,13 +1,13 @@
 {
- "lastSuccessfulRefresh": "2026-12-10",
+ "lastSuccessfulRefresh": "2026-12-15",
  "esmaFileDate": "2026-12-10",
  "source": "ESMA CASPS.csv (oficial)",
- "active": 420,
- "startingLater": 4,
+ "active": 421,
+ "startingLater": 3,
  "withdrawn": 2,
  "canOperateInSpain": 226,
  "art59": 225,
- "art60": 193,
+ "art60": 194,
  "undetermined": 2,
- "built": "2026-12-10"
+ "built": "2026-12-15"
 }

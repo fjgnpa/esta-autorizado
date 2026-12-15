@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-12-10",
+ "updated": "2026-12-15",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -4805,7 +4805,7 @@
    "color": "#8643fd",
    "status": "ok"
   },
-  "zap-strike-europe-limited-2": {
+  "zap-strike-europe-limited": {
    "domain": "strike.me",
    "from": "registro ESMA (web)",
    "logo": "strike-me.png",
@@ -10314,14 +10314,14 @@
   },
   "micarassets.com": {
    "domain": "micarassets.com",
-   "checked": "2026-11-12",
+   "checked": "2026-12-15",
    "home": "https://micarassets.com/",
    "ids": [
     "Home",
     "Home"
    ],
    "status": "monogram",
-   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: UnidentifiedImageError"
+   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
   },
   "minos.global": {
    "domain": "minos.global",
@@ -11622,8 +11622,8 @@
   },
   "rb-arge.de": {
    "domain": "rb-arge.de",
-   "checked": "2026-11-12",
-   "home": "https://www.rb-arge.de/startseite.html",
+   "checked": "2026-12-15",
+   "home": "https://www.rb-arge.de/",
    "ids": [
     "Startseite Ihrer Raiffeisenbank Aresing-Gerolsbach eG - Raiffeisenbank Aresing-Gerolsbach eG",
     "Füreinander da sein"
@@ -11714,8 +11714,8 @@
   },
   "rb-lala.de": {
    "domain": "rb-lala.de",
-   "checked": "2026-11-12",
-   "home": "https://www.rb-lala.de/startseite.html",
+   "checked": "2026-12-15",
+   "home": "https://www.rb-lala.de/",
    "ids": [
     "Startseite Ihrer Raiffeisenbank Landshuter Land eG - Raiffeisenbank Landshuter Land eG",
     "Füreinander da sein"
@@ -13532,8 +13532,8 @@
   },
   "volksbank-ettlingen.de": {
    "domain": "volksbank-ettlingen.de",
-   "checked": "2026-11-12",
-   "home": "https://www.volksbank-ettlingen.de/startseite.html",
+   "checked": "2026-12-15",
+   "home": "https://www.volksbank-ettlingen.de/",
    "ids": [
     "Startseite Ihrer Volksbank Ettlingen eG - Volksbank Ettlingen eG",
     "Füreinander da sein"
