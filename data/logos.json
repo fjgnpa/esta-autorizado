@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -2138,12 +2138,12 @@
   "wsw-portfoliomanagement-ag": {
    "domain": "wsw-pm.de",
    "from": "registro ESMA (web)",
-   "logo": null,
-   "mode": null,
-   "lowres": null,
-   "light": null,
-   "color": null,
-   "status": "monogram"
+   "logo": "wsw-pm-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#ef3238",
+   "status": "ok"
   },
   "fidus-finanz-ag": {
    "domain": "fidus-ag.de",
@@ -2778,12 +2778,12 @@
   "vr-bank-alb-blau-donau-eg": {
    "domain": "vrbankabd.de",
    "from": "registro ESMA (web)",
-   "logo": null,
-   "mode": null,
-   "lowres": null,
-   "light": null,
-   "color": null,
-   "status": "monogram"
+   "logo": "vrbankabd-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#5981a0",
+   "status": "ok"
   },
   "volksbank-eg": {
    "domain": "vb-eg.de",
@@ -6013,7 +6013,7 @@
   },
   "bcash.eu": {
    "domain": "bcash.eu",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://bcash.eu/",
    "ids": [
     "Bcash | Buy & Sell Cryptocurrencies at Bitcoin ATMs",
@@ -6108,7 +6108,7 @@
   },
   "bingx.eu": {
    "domain": "bingx.eu",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": null,
    "ids": [],
    "status": "monogram",
@@ -6347,7 +6347,7 @@
   },
   "bitkub.com": {
    "domain": "bitkub.com",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": null,
    "ids": [],
    "verified": false,
@@ -6628,7 +6628,7 @@
   },
   "bitwala.com": {
    "domain": "bitwala.com",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://bitwala.com/",
    "ids": [
     "Bitwala — Bitcoin Wallet & Visa Card",
@@ -6788,7 +6788,7 @@
   },
   "bpifrance.fr": {
    "domain": "bpifrance.fr",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://www.bpifrance.fr:443/",
    "ids": [
     "Bpifrance - Servir l'Avenir"
@@ -7852,7 +7852,7 @@
   },
   "cryptovoucher.io": {
    "domain": "cryptovoucher.io",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://cryptovoucher.io/",
    "ids": [
     "Crypto Voucher: Buy a Bitcoin Gift Card Online Instantly"
@@ -8150,7 +8150,7 @@
   },
   "donaucapital.de": {
    "domain": "donaucapital.de",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://donaucapital.de/",
    "ids": [
     "DonauCapital Wertpapier GmbH"
@@ -8328,8 +8328,8 @@
   },
   "eu-banking.de": {
    "domain": "eu-banking.de",
-   "checked": "2026-11-16",
-   "home": "https://www.eu-banking.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.eu-banking.de/",
    "ids": [
     "Startseite Ihrer Volksbank Euskirchen eG - Volksbank Euskirchen eG",
     "Füreinander da sein"
@@ -8423,7 +8423,7 @@
   },
   "euwax-ag.de": {
    "domain": "euwax-ag.de",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://www.euwax-ag.de/",
    "ids": [
     "Euwax AG :: Startseite"
@@ -9040,11 +9040,14 @@
   },
   "hal-privatbank.com": {
    "domain": "hal-privatbank.com",
-   "checked": "2026-11-16",
-   "home": null,
-   "ids": [],
+   "checked": "2026-12-17",
+   "home": "https://www.bethmann-hal.de/de/index.html",
+   "ids": [
+    "Bethmann HAL - die Privatbank für Vermögensverwaltung",
+    "Bethmann HAL - die Privatbank für Vermögensverwaltung"
+   ],
    "status": "monogram",
-   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: diminuto (16x16); duckduckgo: HTTPError"
+   "why": "icon: diminuto (16x16); apple-touch-icon: html; favicon.ico: diminuto (16x16); google-s2: HTTPError; duckduckgo: HTTPError"
   },
   "hannoversche-volksbank.de": {
    "domain": "hannoversche-volksbank.de",
@@ -9608,7 +9611,7 @@
   },
   "inversis.com": {
    "domain": "inversis.com",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://www.inversis.com/index.html",
    "ids": [
     "Inversis"
@@ -10114,13 +10117,13 @@
   },
   "ls-tc.de": {
    "domain": "ls-tc.de",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://www.ls-tc.de/de/",
    "ids": [
     "Lang und Schwarz Tradecenter"
    ],
    "status": "monogram",
-   "why": "icon: diminuto (16x16); apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: diminuto (16x16); duckduckgo: diminuto (16x16)"
+   "why": "icon: diminuto (16x16); apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: diminuto (16x16); duckduckgo: HTTPError"
   },
   "lunar.app": {
    "domain": "lunar.app",
@@ -10742,7 +10745,7 @@
   },
   "noemon.tech": {
    "domain": "noemon.tech",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://www.noemon.tech/",
    "ids": [
     "Noemon Tech Ltd | CySEC-Regulated Crypto-Asset Service Provider"
@@ -10859,7 +10862,7 @@
   },
   "olmipay.com": {
    "domain": "olmipay.com",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://olmi.eu/",
    "ids": [
     "Olmi — Crypto and euro payments, one app for both. Coming soon."
@@ -11757,8 +11760,8 @@
   },
   "rbfalkenstein-woerth.de": {
    "domain": "rbfalkenstein-woerth.de",
-   "checked": "2026-11-16",
-   "home": "https://www.rbfalkenstein-woerth.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.rbfalkenstein-woerth.de/",
    "ids": [
     "Startseite Ihrer Raiffeisenbank Falkenstein-Wörth eG - Raiffeisenbank Falkenstein-Wörth eG",
     "Füreinander da sein"
@@ -12463,7 +12466,7 @@
   },
   "stokr.io": {
    "domain": "stokr.io",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://stokr.io/",
    "ids": [
     "STOKR – The Future of Capital Markets. Today.",
@@ -12901,7 +12904,7 @@
   },
   "triabridge.com": {
    "domain": "triabridge.com",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://triabridge.com/",
    "ids": [
     "Tría Bridge — Reliable bridge to crypto assets"
@@ -13168,8 +13171,8 @@
   },
   "vb-sauerland.de": {
    "domain": "vb-sauerland.de",
-   "checked": "2026-11-16",
-   "home": "https://www.vb-sauerland.de/privatkunden.html",
+   "checked": "2026-12-17",
+   "home": "https://www.vb-sauerland.de/",
    "ids": [
     "Produkte und Leistungen für Privatkundinnen und Privatkunden - Volksbank Sauerland eG",
     "Wir sind anders"
@@ -13419,8 +13422,8 @@
   },
   "voba-msw.de": {
    "domain": "voba-msw.de",
-   "checked": "2026-11-16",
-   "home": "https://www.voba-msw.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.voba-msw.de/",
    "ids": [
     "Volksbank Mittlerer Schwarzwald eG - Volksbank Mittlerer Schwarzwald eG",
     "Füreinander da sein"
@@ -13543,8 +13546,8 @@
   },
   "volksbank-goeppingen.de": {
    "domain": "volksbank-goeppingen.de",
-   "checked": "2026-11-16",
-   "home": "https://www.volksbank-goeppingen.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.volksbank-goeppingen.de/",
    "ids": [
     "Startseite - Volksbank Göppingen eG",
     "Startseite"
@@ -13722,8 +13725,8 @@
   },
   "vr-bank-erding.de": {
    "domain": "vr-bank-erding.de",
-   "checked": "2026-11-16",
-   "home": "https://www.vr-bank-erding.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.vr-bank-erding.de/",
    "ids": [
     "Startseite Ihrer VR-Bank Erding eG - VR-Bank Erding eG",
     "Füreinander da sein"
@@ -13775,8 +13778,8 @@
   },
   "vr-bank-wuerzburg.de": {
    "domain": "vr-bank-wuerzburg.de",
-   "checked": "2026-11-16",
-   "home": "https://www.vr-bank-wuerzburg.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.vr-bank-wuerzburg.de/",
    "ids": [
     "Startseite VR-Bank Würzburg - Die Zukunftsgenossenschaft",
     "Startseite VR-Bank Würzburg"
@@ -14091,14 +14094,24 @@
   },
   "vrbankabd.de": {
    "domain": "vrbankabd.de",
-   "checked": "2026-11-16",
-   "home": "https://www.vrbankabd.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.vrbankabd.de/",
    "ids": [
     "Startseite Ihrer VR-Bank Alb-Blau-Donau eG - VR-Bank Alb-Blau-Donau eG",
     "Füreinander da sein"
    ],
-   "status": "monogram",
-   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
+   "status": "ok",
+   "file": "vrbankabd-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/FavIcon%20Homepage%20VR-Bank%20ABD",
+   "orig": [
+    48,
+    48
+   ],
+   "mode": "full",
+   "color": "#5981a0",
+   "light": true,
+   "lowres": false
   },
   "vrbanklm.de": {
    "domain": "vrbanklm.de",
@@ -14292,7 +14305,7 @@
   },
   "whitebit.eu": {
    "domain": "whitebit.eu",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://whitebit.eu/",
    "ids": [
     "WhiteBIT EU — Coming Soon"
@@ -14370,20 +14383,30 @@
   },
   "wsw-pm.de": {
    "domain": "wsw-pm.de",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": "https://www.wsw-pm.de/",
    "ids": [
     "Vermögensverwaltung Berlin | wSw PortfolioManagement AG",
     "WSW – Wir schützen Werte",
     "Vermögensverwaltung Berlin | wSw PortfolioManagement AG"
    ],
-   "status": "monogram",
-   "why": "icon: diminuto (16x16); apple-touch-icon: HTTPError; favicon.ico: diminuto (16x16); google-s2: diminuto (16x16); duckduckgo: HTTPError"
+   "status": "ok",
+   "file": "wsw-pm-de.png",
+   "src": "google-s2",
+   "url": "https://www.google.com/s2/favicons?domain=wsw-pm.de&sz=256",
+   "orig": [
+    48,
+    48
+   ],
+   "mode": "full",
+   "color": "#ef3238",
+   "light": false,
+   "lowres": false
   },
   "wvb.de": {
    "domain": "wvb.de",
-   "checked": "2026-11-16",
-   "home": "https://www.wvb.de/startseite.html",
+   "checked": "2026-12-17",
+   "home": "https://www.wvb.de/",
    "ids": [
     "Startseite - Wiesbadener Volksbank eG",
     "Startseite"
@@ -14393,7 +14416,7 @@
   },
   "www-vrbank-obb-so.de": {
    "domain": "www-vrbank-obb-so.de",
-   "checked": "2026-11-16",
+   "checked": "2026-12-17",
    "home": null,
    "ids": [],
    "status": "monogram",
