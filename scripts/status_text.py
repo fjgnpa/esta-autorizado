@@ -47,7 +47,7 @@ def search_pill_errors(js):
 
 
 def ficha_pill_errors(src):
-    """esb, stsmall y BST leen los nombres, no una segunda copia de la frase."""
+    """esb, stsmall, BST y el resto de pastillas leen los nombres, no una segunda copia."""
     errs = []
     if "from status_text import" not in src or any(name not in src for name, _ in PHRASES):
         errs.append(
@@ -58,6 +58,7 @@ def ficha_pill_errors(src):
         ("esb", r"def esb\(e\):.*?(?=\ndef )", ("PUEDE", "NO_NOTIF", "RETIRADA", "EMPIEZA")),
         ("stsmall", r"def stsmall\(e\):.*?(?=\ndef )", ("PUEDE", "RETIRADA", "EMPIEZA")),
         ("BST", r"BST = \{.*?\}", ("PUEDE", "NO_NOTIF", "RETIRADA")),
+        ("ret_block", r"def ret_block\(\):.*?(?=\nhome = )", ("RETIRADA",)),
     )
     wanted = dict(PHRASES)
     for label, pattern, names in blocks:
@@ -77,4 +78,11 @@ def ficha_pill_errors(src):
                 errs.append(
                     f"scripts/build_site.py: {label} vuelve a escribir «{phrase}» a mano. Usa {name}."
                 )
+    # #10 dejó fuera ret_block, la leyenda de la portada y la pastilla de metodología.
+    for name, phrase in PHRASES:
+        if re.search(r"\}" + re.escape(phrase), src):
+            errs.append(
+                f"scripts/build_site.py vuelve a escribir «{phrase}» a mano en una pastilla. "
+                f"Usa {name} de scripts/status_text.py."
+            )
     return errs
