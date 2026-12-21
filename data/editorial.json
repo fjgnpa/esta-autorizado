@@ -1,7 +1,7 @@
 {
  "_doc": "Fichas editoriales de las marcas más buscadas. Solo hechos comprobados en fuentes primarias (ESMA, CNMV, supervisor de origen, página legal de la empresa). El estado MiCA, la fecha y el supervisor salen siempre de los datos de ESMA (build.json); aquí solo va lo que no está en el registro. Si un dato no se puede verificar, no se pone. Revisa 'reviewed' al editar.",
  "reviewed": "2026-10-24",
- "cnmvListDate": "2026-11-30",
+ "cnmvListDate": "2026-12-21",
  "leiAliases": {
   "_doc": "LEI corregido por ESMA -> LEI anterior de la misma sociedad. La clave de ficha usa el LEI anterior, así que la URL, la primera aparición y el historial de cambios no se parten en una baja y un alta.",
   "984500457TAB0A3BZ224": "984500457TABOA3BZ224"
