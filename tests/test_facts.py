@@ -49,6 +49,24 @@ class FactsTests(unittest.TestCase):
         self.assertIn("6f96460", text)
         self.assertIn("newsletter()", text)
 
+    def test_newsletter_heading_must_follow_the_cron(self):
+        # El chequeo de #11 solo rechazaba el <h2> exacto de entonces.
+        # Cualquier otro titular que no dijera lunes y jueves pasaba.
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text()
+        src = (ROOT / "scripts/build_site.py").read_text()
+        self.assertEqual(facts.check_register_cadence(src, workflow), [])
+        for drifted in (
+            "<h2>Los cambios del registro, cada lunes.</h2>",
+            "<h2>Los cambios del registro, cada semana</h2>",
+            "<h2>Los cambios del registro, cada lunes y jueves.</h2>",
+            "newsletter() sin titular",
+        ):
+            errs = facts.check_register_cadence(drifted, workflow)
+            text = "\n".join(errs)
+            self.assertTrue(errs, drifted)
+            self.assertIn("lunes y jueves", text)
+            self.assertIn("6f96460", text)
+
     def test_old_privacidad_lastmod_is_rejected(self):
         errs = facts.check_legal_source(OLD_LEGAL)
         text = "\n".join(errs)
