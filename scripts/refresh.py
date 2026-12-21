@@ -8,6 +8,7 @@ Las fuentes de clasificación (BCE MFI, registro ESMA MiFID/AIFM/UCITS, CNMV) so
 import csv, io, json, os, re, sys, gzip, urllib.request, urllib.parse, email.utils, datetime, pathlib, subprocess, html, shutil
 from bad_dates import duplicate_message, remember
 from brands_match import resolve_brands, format_unresolved, validate_brands_schema
+from cnmv_date import apply_list_date
 from cnmv_text import extract as cnmv_extract
 from entity_key import record_key, same_provider, diff_providers, identity_churn
 from slug import slugify
@@ -283,10 +284,14 @@ try:
         if x.get("ae_lei") and x.get("ae_status") == "Active" and x.get("ae_officeType", "Head office") == "Head office": upreg.setdefault(x["ae_lei"], x["ae_entityTypeLabel"])
 except Exception as ex: docs = []; print("aviso: upreg.json ilegible:", ex)
 need(len(docs) >= MIN_UPREG, "upreg.json", f"{len(docs)} registros, mínimo {MIN_UPREG}")
-cnmv_txt = ""
-raw = cached("cnmv.pdf", lambda: get(CNMV_PDF)[0], required=True)
-if raw:
-    try: cnmv_txt = cnmv_extract(raw)
+cnmv_txt, cnmv_pdf, cnmv_headers = "", b"", None
+def fetch_cnmv():
+    global cnmv_headers
+    body, cnmv_headers = get(CNMV_PDF)
+    return body
+cnmv_pdf = cached("cnmv.pdf", fetch_cnmv, required=True)
+if cnmv_pdf:
+    try: cnmv_txt = cnmv_extract(cnmv_pdf)
     except FileNotFoundError: abort("falta pdftotext (poppler-utils): sin él no se lee el listado CNMV y la clasificación empeoraría")
 need("PROVEEDORES" in cnmv_txt.upper() or len(cnmv_txt) > 5000, "cnmv.pdf", f"texto extraído: {len(cnmv_txt)} caracteres")
 def cnmv_type(legal):
@@ -433,9 +438,23 @@ if prev_ents:
                f"Antes {prev_meta.get('k')}, ahora {meta['k']}. Ejemplos: {ej}")
         if FORCE: print("aviso (--force):", msg)
         else: abort(msg + "\nSi el cambio es legítimo, revísalo y repite con --force.")
+def stamp_cnmv_list_date():
+    path = D/"editorial.json"
+    if not path.exists():
+        print("aviso: no está data/editorial.json; cnmvListDate no se escribe")
+        return
+    text = path.read_text()
+    updated, aviso, new = apply_list_date(text, cnmv_pdf, cnmv_headers)
+    if aviso:
+        print(aviso)
+        return
+    if updated != text:
+        path.write_text(updated)
+        print(f"cnmvListDate: {new}")
 def write_snapshot():
     for name, b in TMP.items(): (SRC/name).write_bytes(b)
     if cnmv_txt: (SRC/"cnmv.txt").write_text(cnmv_txt)   # el PDF ya está en data/sources; el txt sale de ese mismo archivo
+    stamp_cnmv_list_date()
     if PENDING:
         raw_csv, fn, js = PENDING
         if raw_csv: (SRC/"CASPS.csv").write_bytes(raw_csv)
