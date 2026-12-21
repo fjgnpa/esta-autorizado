@@ -52,13 +52,25 @@ def check_register_cadence(build_src, workflow):
     """El titular de la newsletter sigue el cron. «cada lunes» se quedó al pasar a lunes y jueves."""
     m = re.search(r'cron:\s*"([^"]+)"', workflow)
     days = set((m.group(1).split()[-1] if m else "").split(","))
-    if {"1", "4"} <= days and re.search(r"<h2>Los cambios del registro, cada lunes</h2>", build_src):
+    if not ({"1", "4"} <= days):
+        return []
+    h2s = re.findall(r"<h2>(Los cambios del registro,[^<]*)</h2>", build_src)
+    wanted = "Los cambios del registro, cada lunes y jueves"
+    if not h2s:
         return [
-            "scripts/build_site.py: newsletter() dice «Los cambios del registro, cada lunes». "
+            "scripts/build_site.py: newsletter() no tiene el <h2> «Los cambios del registro, …». "
             ".github/workflows/pages.yml refresca los lunes y los jueves (cron con los días 1 y 4, desde 6f96460). "
-            "El titular tiene que ser «Los cambios del registro, cada lunes y jueves»."
+            f"El titular tiene que ser «{wanted}»."
         ]
-    return []
+    errs = []
+    for h2 in h2s:
+        if h2 != wanted:
+            errs.append(
+                f"scripts/build_site.py: newsletter() dice «{h2}». "
+                ".github/workflows/pages.yml refresca los lunes y los jueves (cron con los días 1 y 4, desde 6f96460). "
+                f"El titular tiene que ser «{wanted}»."
+            )
+    return errs
 
 
 def check_legal_source(src):
