@@ -7,8 +7,8 @@ Buscador en español del registro provisional MiCA de ESMA, cruzado con el lista
 El producto es el dato exacto. Todo lo demás (SEO, X, foros, newsletter) sirve para que ese dato llegue a quien lo busca.
 
 ## Prioridad 1: precisión
-- Un dato caducado o erróneo es una alarma del mismo día: se corrige y se avisa a frang ese día, antes de cualquier trabajo de crecimiento.
-- Los refrescos de datos y los arreglos de datos caducados se publican sin pedir permiso. Cualquier otro cambio de texto, función o diseño necesita el sí de frang.
+- Un dato caducado o erróneo es una alarma del mismo día: se corrige y se avisa al propietario ese día, antes de cualquier trabajo de crecimiento.
+- Los refrescos de datos y los arreglos de datos caducados se publican sin pedir permiso. Cualquier otro cambio de texto, función o diseño necesita aprobación del propietario.
 - Cada cifra o estado que se afirma (web, X, foros, newsletter) se comprueba antes en la fuente oficial o en la web en vivo. «Existe» o «está publicado» no basta: hay que confirmar el valor real, una sola vez, con la fecha del archivo de ESMA.
 - La web dice siempre la fecha de los datos («Datos a dd/mm/aaaa») y remite a ESMA y a la CNMV para confirmar.
 
@@ -31,10 +31,10 @@ El producto es el dato exacto. Todo lo demás (SEO, X, foros, newsletter) sirve 
 ## Modelo y posicionamiento
 - Sin ánimo de lucro, sin publicidad ni afiliados, hasta 500 suscriptores de la newsletter o hasta que el primer patrocinador o socio escriba por su cuenta. El pie («proyecto informativo sin ánimo de lucro, sin publicidad ni enlaces de afiliado») no se toca antes de ese momento.
 - La métrica semanal es el número de suscriptores de la newsletter (Beehiiv).
-- Nunca se publican datos personales de frang en la web (nombre, domicilio, correo personal). El contacto es el correo del proyecto.
+- Nunca se publican datos personales del propietario en la web (nombre, domicilio, correo personal). El contacto es el correo del proyecto.
 
 ## Crecimiento: SEO/AEO con datos públicos
 - Páginas pensadas para responder preguntas concretas: «¿Está X autorizado en España?», con FAQ y JSON-LD (`FAQPage`, `BreadcrumbList`, `Dataset`). Estructura portada → país → ficha, toda ficha a ≤2 clics (detalle en `README.md`, sección SEO).
 - No usamos Google Search Console: el seguimiento se hace con datos públicos (búsquedas, resultados visibles, `site:`, GoatCounter).
-- Distribución: X (@registromica), siempre con datos verificados y enlace, y solo tras el sí de frang; foros en español (Rankia, Reddit), con borradores que frang publica él mismo. Forocoches está aparcado (registro por invitación).
+- Distribución: X (@registromica), siempre con datos verificados y enlace, y solo tras aprobación del propietario; foros en español (Rankia, Reddit), con borradores sujetos a su aprobación. Forocoches está aparcado (registro por invitación).
 - Objetivo: ser la referencia en español sobre el registro MiCA, por delante de mica.exchange, casptracker.eu, vasptracker.com y northpoint.fi.

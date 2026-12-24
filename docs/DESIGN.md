@@ -1,6 +1,6 @@
 # DESIGN.md · Registro MiCA
 
-> Describe el diseño real publicado (v3) en `site/assets/app.css`, `site/assets/app.js` y el HTML generado por `scripts/build_site.py`. Cualquier cambio de diseño necesita el sí de frang.
+> Describe el diseño real publicado (v3) en `site/assets/app.css`, `site/assets/app.js` y el HTML generado por `scripts/build_site.py`. Cualquier cambio de diseño necesita aprobación del propietario.
 
 ## Principio: la respuesta en 3 segundos
 Quien llega quiere saber una sola cosa: ¿puede operar este exchange en España? La jerarquía de cada página de marca o ficha lo resuelve en este orden:

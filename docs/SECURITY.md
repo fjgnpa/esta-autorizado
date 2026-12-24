@@ -27,7 +27,7 @@ Sitio estático (GitHub Pages, dominio `registromica.es`) sin backend, sin cuent
 - Dependencias de Python fijadas o acotadas e instaladas como binarios (`pip install --only-binary=:all:`): `playwright==1.65.3`, `pillow>=11,<13`, `poppler-utils`. No hay `requirements.txt`, `package.json` ni dependencias en tiempo de ejecución en el navegador.
 
 ## Privacidad
-- Cero datos personales de frang en la web ni en el repo publicado: el aviso legal da solo el correo del proyecto (ver `README.md`, «Newsletter y datos legales»).
+- Cero datos personales del propietario en la web ni en el repo publicado: el aviso legal da solo el correo del proyecto (ver `README.md`, «Newsletter y datos legales»).
 - Analítica GoatCounter sin cookies ni almacenamiento de IP; el tema se guarda solo en `localStorage`.
 - La web solo enlaza a Beehiiv: no carga scripts, iframes ni cookies de Beehiiv.
 - Nunca se escriben contraseñas, tokens ni códigos en el repo, en commits ni en chats.
