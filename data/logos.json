@@ -234,14 +234,14 @@
    "status": "ok"
   },
   "Bitget": {
-   "domain": "bitget.com",
-   "from": "data/brand_domains.json (verificado)",
-   "logo": "bitget-com.png",
-   "mode": "full",
-   "lowres": false,
-   "light": false,
-   "color": "#01e7f5",
-   "status": "ok"
+   "domain": "bitget-eu.com",
+   "from": "registro ESMA (web de Bitget EU GmbH)",
+   "logo": null,
+   "mode": null,
+   "lowres": null,
+   "light": null,
+   "color": null,
+   "status": "monogram"
   },
   "MEXC": {
    "domain": "mexc.com",
@@ -6439,28 +6439,6 @@
    "ids": [],
    "status": "monogram",
    "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
-  },
-  "bitget.com": {
-   "domain": "bitget.com",
-   "checked": "2026-10-17",
-   "home": "https://www.bitget.com/",
-   "ids": [
-    "Bitget | The Universal Exchange — Trade Crypto, Stocks, Gold & Forex in One Account",
-    "Bitget | The Universal Exchange — Trade Crypto, Stocks, Gold & Forex in One Account"
-   ],
-   "verified": "portada",
-   "status": "ok",
-   "file": "bitget-com.png",
-   "src": "manifest",
-   "url": "https://www.bitget.com/cdnstatic/pwa/logo-512x512.png",
-   "orig": [
-    512,
-    512
-   ],
-   "mode": "full",
-   "color": "#01e7f5",
-   "light": false,
-   "lowres": false
   },
   "bitgo.de": {
    "domain": "bitgo.de",
