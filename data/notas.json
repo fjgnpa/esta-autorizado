@@ -125,6 +125,39 @@
     "Además, tres entidades neerlandesas ya registradas amplían sus países de servicio en el archivo y pasan a incluir España: [[monflo-b-v|Monflo B.V.]], [[change-securities-b-v|Change Securities B.V.]] y [[webull-securities-europe-b-v|Webull Securities (Europe) B.V.]]. Con VENGA, los que pueden operar en España pasan de 217 a 221."
    ],
    "foot": "Las cifras usan el criterio vigente desde el 24/10/2026, que no cuenta como operativas las autorizaciones con fecha de inicio futura."
+  },
+  "2026-12-22": {
+   "title": "ESMA actualiza el registro: 11 altas y ninguna baja",
+   "figures": [
+    [
+     "Entradas en el registro",
+     "426",
+     "437"
+    ],
+    [
+     "Operativos en la UE",
+     "421",
+     "429"
+    ],
+    [
+     "Pueden operar en España",
+     "226",
+     "229"
+    ],
+    [
+     "Autorizados, aún sin empezar",
+     "3",
+     "6"
+    ]
+   ],
+   "p": [
+    "El archivo CASPS.csv que ESMA publicó el 22/12/2026 añade 11 entradas y no retira ninguna: el registro pasa de 426 a 437 entradas. Las retiradas siguen siendo 2.",
+    "[[bitget-eu-gmbh|Bitget EU GmbH]] (Austria, FMA) es la única alta que figura con España entre sus países de servicio; su base legal oficial es Art. 63 y su autorización está fechada el 18/12/2026. [[payset-sia|Payset, SIA]] y [[autopay-europe-sia|Autopay Europe SIA]] (Letonia, Latvijas Banka) tienen base legal oficial Art. 63, con autorizaciones del 09/12/2026 y del 16/12/2026, pero ESMA no les asigna ningún país de servicio, por lo que no cuentan para España.",
+    "Las otras 8 altas son entidades supervisadas por BaFin o por la AMF francesa, con base legal oficial Art. 60 y sin España entre sus países: [[sparkasse-kolnbonn|Sparkasse KölnBonn]] (14/12/2026), [[raiffeisenbank-eg|Raiffeisenbank eG]] (17/12/2026), [[vr-bank-mitte-eg|VR-Bank Mitte eG]] (08/12/2026), [[volksbank-bad-salzuflen-eg|Volksbank Bad Salzuflen eG]] (30/12/2026), [[volksbank-schermbeck-eg|Volksbank Schermbeck eG]] (26/01/2027), [[hrk-lunis-ag|HRK LUNIS AG]] (08/12/2027), [[boursorama-sa|BOURSORAMA SA]] (10/12/2026) y [[arkea-direct-bank-sa|ARKEA DIRECT BANK SA]] (10/12/2026).",
+    "Tres de ellas empiezan más adelante: Volksbank Bad Salzuflen eG el 30/12/2026, Volksbank Schermbeck eG el 26/01/2027 y HRK LUNIS AG el 08/12/2027. Hasta esa fecha aparecen como «autorizado, empieza el…» y no cuentan como operativas. Con ellas, las autorizaciones pendientes de inicio pasan de 3 a 6.",
+    "Además, dos entidades ya registradas amplían sus países de servicio en el archivo y pasan a incluir España: [[belayer-d|Belayer ООD]] (Bulgaria, FSC) y [[complycrypto-depository-eu-limited|COMPLYCRYPTO DEPOSITORY EU LIMITED]] (Chipre, CySEC). Con Bitget EU, los que pueden operar en España pasan de 226 a 229."
+   ],
+   "foot": "Las cifras usan el criterio vigente desde el 24/10/2026, que no cuenta como operativas las autorizaciones con fecha de inicio futura."
   }
  }
 }

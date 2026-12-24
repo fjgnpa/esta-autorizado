@@ -1,6 +1,6 @@
 {
  "_ayuda": "Generado por scripts/logos.py. 'domains' es la caché por dominio (se reintenta a los 30 días si falló). 'overrides': {\"marca o slug\": null} para forzar monograma.",
- "updated": "2026-12-21",
+ "updated": "2026-12-24",
  "overrides": {},
  "brands": {
   "Coinbase": {
@@ -1274,6 +1274,16 @@
    "light": false,
    "color": "#1c66dd",
    "status": "ok"
+  },
+  "bitget-eu-gmbh": {
+   "domain": "bitget-eu.com",
+   "from": "registro ESMA (web)",
+   "logo": null,
+   "mode": null,
+   "lowres": null,
+   "light": null,
+   "color": null,
+   "status": "monogram"
   },
   "kbc-bank-nv": {
    "domain": "kbc.com",
@@ -3125,6 +3135,66 @@
    "color": "#487498",
    "status": "ok"
   },
+  "hrk-lunis-ag": {
+   "domain": "hrklunis.de",
+   "from": "registro ESMA (web)",
+   "logo": "hrklunis-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#15265a",
+   "status": "ok"
+  },
+  "volksbank-bad-salzuflen-eg": {
+   "domain": "vbbs.de",
+   "from": "registro ESMA (web)",
+   "logo": "vbbs-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "sparkasse-kolnbonn": {
+   "domain": "sparkasse-koelnbonn.de",
+   "from": "registro ESMA (web)",
+   "logo": "sparkasse-koelnbonn-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": false,
+   "color": "#ff0b0b",
+   "status": "ok"
+  },
+  "raiffeisenbank-eg": {
+   "domain": "rb-baunatal.de",
+   "from": "registro ESMA (web)",
+   "logo": "rb-baunatal-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
+  "vr-bank-mitte-eg": {
+   "domain": "vrbankmitte.de",
+   "from": "registro ESMA (web)",
+   "logo": null,
+   "mode": null,
+   "lowres": null,
+   "light": null,
+   "color": null,
+   "status": "monogram"
+  },
+  "volksbank-schermbeck-eg": {
+   "domain": "vb-schermbeck.de",
+   "from": "registro ESMA (web)",
+   "logo": "vb-schermbeck-de.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#577d9f",
+   "status": "ok"
+  },
   "penning-financial-services-aps": {
    "domain": "penning.io",
    "from": "registro ESMA (web)",
@@ -3843,6 +3913,26 @@
    "lowres": false,
    "light": false,
    "color": "#4b628c",
+   "status": "ok"
+  },
+  "boursorama-sa": {
+   "domain": "boursorama.com",
+   "from": "registro ESMA (web)",
+   "logo": "boursorama-com.png",
+   "mode": "full",
+   "lowres": false,
+   "light": true,
+   "color": "#da368e",
+   "status": "ok"
+  },
+  "arkea-direct-bank-sa": {
+   "domain": "keytradebank.be",
+   "from": "registro ESMA (web)",
+   "logo": "keytradebank-be.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#02b7de",
    "status": "ok"
   },
   "bcash-societe-anonyme": {
@@ -4643,6 +4733,26 @@
    "lowres": false,
    "light": false,
    "color": null,
+   "status": "ok"
+  },
+  "payset-sia": {
+   "domain": null,
+   "from": null,
+   "logo": null,
+   "mode": null,
+   "lowres": null,
+   "light": null,
+   "color": null,
+   "status": "sin dominio"
+  },
+  "autopay-europe-sia": {
+   "domain": "autopay.eu",
+   "from": "registro ESMA (web)",
+   "logo": "autopay-eu.png",
+   "mode": "pad",
+   "lowres": false,
+   "light": false,
+   "color": "#189bfa",
    "status": "ok"
   },
   "okx-europe-limited": {
@@ -5795,6 +5905,27 @@
    "light": false,
    "lowres": false
   },
+  "autopay.eu": {
+   "domain": "autopay.eu",
+   "checked": "2026-12-24",
+   "home": "https://autopay.eu/",
+   "ids": [
+    "Elevate your business with Autopay's trusted payment solutions",
+    "Elevate your business with Autopay's trusted payment solutions"
+   ],
+   "status": "ok",
+   "file": "autopay-eu.png",
+   "src": "apple-touch-icon",
+   "url": "https://autopay.eu/storage/template/autopay-apple-touch-icon.png",
+   "orig": [
+    180,
+    180
+   ],
+   "mode": "pad",
+   "color": "#189bfa",
+   "light": false,
+   "lowres": false
+  },
   "b2c2.com": {
    "domain": "b2c2.com",
    "checked": "2026-10-17",
@@ -6301,6 +6432,14 @@
    "light": true,
    "lowres": false
   },
+  "bitget-eu.com": {
+   "domain": "bitget-eu.com",
+   "checked": "2026-12-24",
+   "home": null,
+   "ids": [],
+   "status": "monogram",
+   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
+  },
   "bitget.com": {
    "domain": "bitget.com",
    "checked": "2026-10-17",
@@ -6784,6 +6923,26 @@
    "mode": "pad",
    "color": "#309eb0",
    "light": false,
+   "lowres": false
+  },
+  "boursorama.com": {
+   "domain": "boursorama.com",
+   "checked": "2026-12-24",
+   "home": "https://www.boursorama.com/",
+   "ids": [
+    "Actualité économique, Bourse, Banque en ligne - Boursorama"
+   ],
+   "status": "ok",
+   "file": "boursorama-com.png",
+   "src": "manifest",
+   "url": "https://www.boursorama.com/bundles/boursoramaui/images/favicon/web-app-manifest-512x512.png",
+   "orig": [
+    512,
+    512
+   ],
+   "mode": "full",
+   "color": "#da368e",
+   "light": true,
    "lowres": false
   },
   "bpifrance.fr": {
@@ -9283,6 +9442,28 @@
    "light": false,
    "lowres": false
   },
+  "hrklunis.de": {
+   "domain": "hrklunis.de",
+   "checked": "2026-12-24",
+   "home": "https://hrklunis.de/",
+   "ids": [
+    "Startseite | HRK LUNIS AG",
+    "HRK LUNIS AG",
+    "Startseite | HRK LUNIS AG"
+   ],
+   "status": "ok",
+   "file": "hrklunis-de.png",
+   "src": "icon",
+   "url": "https://www.hrklunis.de/wp-content/uploads/hrkl-favicon-300x300.png",
+   "orig": [
+    300,
+    300
+   ],
+   "mode": "full",
+   "color": "#15265a",
+   "light": false,
+   "lowres": false
+  },
   "htx.com": {
    "domain": "htx.com",
    "checked": "2026-10-17",
@@ -9853,6 +10034,24 @@
    ],
    "mode": "full",
    "color": null,
+   "light": false,
+   "lowres": false
+  },
+  "keytradebank.be": {
+   "domain": "keytradebank.be",
+   "checked": "2026-12-24",
+   "home": "https://www.keytradebank.be/",
+   "ids": [],
+   "status": "ok",
+   "file": "keytradebank-be.png",
+   "src": "google-s2",
+   "url": "https://www.google.com/s2/favicons?domain=keytradebank.be&sz=256",
+   "orig": [
+    256,
+    256
+   ],
+   "mode": "pad",
+   "color": "#02b7de",
    "light": false,
    "lowres": false
   },
@@ -11634,6 +11833,27 @@
    "status": "monogram",
    "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
   },
+  "rb-baunatal.de": {
+   "domain": "rb-baunatal.de",
+   "checked": "2026-12-24",
+   "home": "https://www.rb-baunatal.de/",
+   "ids": [
+    "Startseite - Raiffeisenbank eG",
+    "Startseite"
+   ],
+   "status": "ok",
+   "file": "rb-baunatal-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/favicon-9",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
   "rb-eifel.de": {
    "domain": "rb-eifel.de",
    "checked": "2026-10-24",
@@ -12421,6 +12641,26 @@
    "light": false,
    "lowres": false
   },
+  "sparkasse-koelnbonn.de": {
+   "domain": "sparkasse-koelnbonn.de",
+   "checked": "2026-12-24",
+   "home": "https://www.sparkasse-koelnbonn.de/de/home.html",
+   "ids": [
+    "Sparkasse KölnBonn | Füreinander hier"
+   ],
+   "status": "ok",
+   "file": "sparkasse-koelnbonn-de.png",
+   "src": "apple-touch-icon",
+   "url": "https://www.sparkasse-koelnbonn.de/content/dam/myif/spk-koelnbonn/work/bilder/icons/apple-touch-icon-180x180px.png",
+   "orig": [
+    180,
+    180
+   ],
+   "mode": "full",
+   "color": "#ff0b0b",
+   "light": false,
+   "lowres": false
+  },
   "stablemint.io": {
    "domain": "stablemint.io",
    "checked": "2026-10-17",
@@ -13042,8 +13282,8 @@
   },
   "v-mn.de": {
    "domain": "v-mn.de",
-   "checked": "2026-11-23",
-   "home": "https://www.v-mn.de/startseite.html",
+   "checked": "2026-12-24",
+   "home": "https://www.v-mn.de/",
    "ids": [
     "Startseite - Volksbank Mittlerer Neckar eG",
     "Startseite"
@@ -13118,8 +13358,8 @@
   },
   "vb-hm.de": {
    "domain": "vb-hm.de",
-   "checked": "2026-11-23",
-   "home": "https://www.vb-hm.de/startseite.html",
+   "checked": "2026-12-24",
+   "home": "https://www.vb-hm.de/",
    "ids": [
     "Startseite Ihrer Volksbank in der Hohen Mark eG - Volksbank in der Hohen Mark eG in Reken, Lembeck, Gemen und Rhade",
     "Füreinander da sein"
@@ -13180,6 +13420,48 @@
    "status": "monogram",
    "why": "icon: no cuadrado (100x80): suele ser un recorte del logotipo; apple-touch-icon: HTTPError; favicon.ico: no cuadrado (100x80): suele ser un recorte del logotipo; google-s2: no cuadrado (100x80): suele ser un recorte del logotipo; duckduckgo: no cuadrado (100x80): suele ser un recorte del logotipo"
   },
+  "vb-schermbeck.de": {
+   "domain": "vb-schermbeck.de",
+   "checked": "2026-12-24",
+   "home": "https://www.vb-schermbeck.de/",
+   "ids": [
+    "Startseite Ihrer Volksbank Schermbeck eG - Volksbank Schermbeck eG - Wir finden eine Lösung",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "vb-schermbeck-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/apple-touch-icon-144x144-2",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
+  "vbbs.de": {
+   "domain": "vbbs.de",
+   "checked": "2026-12-24",
+   "home": "https://www.vbbs.de/",
+   "ids": [
+    "Startseite Ihrer Volksbank Bad Salzuflen eG - Volksbank Bad Salzuflen eG",
+    "Füreinander da sein"
+   ],
+   "status": "ok",
+   "file": "vbbs-de.png",
+   "src": "icon",
+   "url": "https://atruvia.scene7.com/is/image/atruvia/apple-touch-icon-144x144-2",
+   "orig": [
+    144,
+    144
+   ],
+   "mode": "full",
+   "color": "#577d9f",
+   "light": true,
+   "lowres": false
+  },
   "vbheiden.de": {
    "domain": "vbheiden.de",
    "checked": "2026-10-17",
@@ -13203,10 +13485,10 @@
   },
   "vbidr.de": {
    "domain": "vbidr.de",
-   "checked": "2026-11-23",
-   "home": "https://www.vbidr.de/startseite.html",
+   "checked": "2026-12-24",
+   "home": "https://www.vbidr.de/",
    "ids": [
-    "Startseite Ihrer Volksbank in der Region eG - Volksbank in der Region",
+    "Startseite Ihrer  Volksbank in der Region eG - Volksbank in der Region",
     "Füreinander da sein"
    ],
    "status": "monogram",
@@ -14133,6 +14415,17 @@
    "color": "#577d9f",
    "light": true,
    "lowres": false
+  },
+  "vrbankmitte.de": {
+   "domain": "vrbankmitte.de",
+   "checked": "2026-12-24",
+   "home": "https://www.vrbankmitte.de/",
+   "ids": [
+    "Startseite Ihrer VR-Bank Mitte eG - VR-Bank Mitte eG",
+    "Füreinander da sein"
+   ],
+   "status": "monogram",
+   "why": "apple-touch-icon: HTTPError; favicon.ico: HTTPError; google-s2: HTTPError; duckduckgo: HTTPError"
   },
   "vrbanknord.de": {
    "domain": "vrbanknord.de",
