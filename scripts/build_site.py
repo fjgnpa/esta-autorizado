@@ -187,6 +187,9 @@ for b in B:
     elif any(x.get("pending") for x in ents_): b["st"] = "pend"
     elif ents_: b["st"] = "sin"
     else: b["st"] = STMAP.get(b.get("status"), "nofig")
+def web_not_operational(b):
+    """ESMA a veces anota la web como «not yet operational»: no afirmar que la marca ya presta servicio."""
+    return "not yet operational" in (b.get("note") or "").lower()
 brandsOf = {}
 for b in B:
     for x in b["e"]: brandsOf.setdefault(x, []).append(b)
@@ -195,6 +198,9 @@ def brandlinks(e):
     if not bs: return ""
     return '<section class="card"><h2>Marcas de esta sociedad</h2><div class="grid" style="margin-top:12px">' + "".join(bcard(b, "../") for b in bs) + '</div></section>'
 def bstatus(b, big=False):
+    if web_not_operational(b) and b["st"] == "ok":
+        text = "España entre sus países de servicio" if big else "España notificada"
+        return f'<span class="{"pill" if big else "st"} ok">{ICON["check"]}{text}</span>'
     c, ic, long_, short = BST[b["st"]]
     return f'<span class="{"pill" if big else "st"} {c}">{ICON[ic]}{long_ if big else short}</span>'
 def bsub(b):
@@ -221,13 +227,13 @@ popular = [b for b in B if b["cat"] in ("exchange", "bróker", "banco/neobanco/p
 chipsB = {x["b"]: x for x in B}
 chipnames = ["Binance","Coinbase","Bit2Me","Revolut","Kraken","Trade Republic","BBVA"]
 chips = "".join(f'<button type="button" class="chip" data-q="{esc(x)}">{blogo(chipsB[x], "xs", "", True) if x in chipsB else ""}{esc(x)}</button>' for x in chipnames)
-mqb = [b for b in B if b["es"] and lgfile(linfo("brands", b["b"]))]
+mqb = [b for b in B if b["es"] and lgfile(linfo("brands", b["b"])) and not web_not_operational(b)]
 def mqrow(items, cls=""):
     one = "".join(f'<a href="marca/{b["slug"]}.html">{blogo(b, "sm")}{esc(b["b"])}<span class="ck">{ICON["check"]}</span></a>' for b in items)
     dup = "".join(f'<a href="marca/{b["slug"]}.html" tabindex="-1" aria-hidden="true">{blogo(b, "sm")}{esc(b["b"])}<span class="ck">{ICON["check"]}</span></a>' for b in items)
     return f'<div class="mq-row {cls}">{one}{dup}</div>'
 half = (len(mqb) + 1) // 2
-marquee = f'<p class="mq-h">{len([b for b in B if b["es"]])} marcas populares <b>pueden operar en España</b></p><div class="mq" aria-label="Marcas que pueden operar en España">{mqrow(mqb[:half])}{mqrow(mqb[half:], "r2")}</div>' if mqb else ""
+marquee = f'<p class="mq-h">{len([b for b in B if b["es"] and not web_not_operational(b)])} marcas populares <b>pueden operar en España</b></p><div class="mq" aria-label="Marcas que pueden operar en España">{mqrow(mqb[:half])}{mqrow(mqb[half:], "r2")}</div>' if mqb else ""
 last = CH[0] if CH else None
 def stsmall(e):
     if e is None: return ""
@@ -360,7 +366,10 @@ def resumen(e):
     elif pend: p.append(f'La autorización empieza a aplicarse el {esc(fmt(e["d"]))}; hasta entonces no puede operar con ella{", tampoco en España" if ("ES" in e["cs"] or e["h"] == "ES") else ""}.')
     elif e["h"] == "ES": p.append(f'Al tener sede en España, puede prestar sus servicios a residentes en España{f" y ha notificado además {len(others)} país" + ("es" if len(others) != 1 else "") + " de la UE/EEE" if others else ""}.')
     elif e.get("homeOnly") or not others: p.append(f'Según el registro, solo opera en su país de origen ({esc(hs)}): no ha notificado otros países de la UE/EEE, España incluida.')
-    elif "ES" in e["cs"]: p.append(f'Ha notificado {len(others)} países de la UE/EEE además de {esc(hs)}, entre ellos España: puede prestar sus servicios a residentes en España con el pasaporte europeo de MiCA, y su supervisor sigue siendo {esc(e["a"])}.')
+    elif "ES" in e["cs"]:
+        p.append(f'Ha notificado {len(others)} países de la UE/EEE además de {esc(hs)}, entre ellos España: puede prestar sus servicios a residentes en España con el pasaporte europeo de MiCA, y su supervisor sigue siendo {esc(e["a"])}.')
+        if any(web_not_operational(b) for b in brandsOf.get(e["slug"], [])):
+            p.append('ESMA anota su web como todavía no operativa («not yet operational»); no consta que ya preste servicio en España.')
     else: p.append(f'Ha notificado {len(others)} país{"es" if len(others) != 1 else ""} de la UE/EEE además de {esc(hs)}, pero España no está entre ellos: no consta que pueda prestar servicios a residentes en España.')
     hub = f'../pais/{cslug(e["h"])}.html'; npes = f'{st["es"]} de ellos {"puede" if st["es"] == 1 else "pueden"} operar en España'
     if act and not pend and st["act"] == 1: p.append(f'Es el único <a href="{hub}">proveedor activo con sede en {esc(hs)}</a> en el registro.')
@@ -402,6 +411,10 @@ for e in E:
     else:
         vd = verdict("v-no", "No consta que pueda operar en España", ("Tiene autorización MiCA, pero España no aparece entre sus países notificados." if not e.get("homeOnly") else "Tiene autorización MiCA solo en su país de origen: el registro no indica otros países.") + f' Datos del registro ESMA a {esc(fmt(M["date"]))}.')
         meta_d = "No consta que pueda operar en España."
+    brand_caveat = next((b for b in brandsOf.get(e["slug"], []) if web_not_operational(b)), None)
+    if brand_caveat and e["es"] and act and not e.get("pending"):
+        vd = verdict("v-neu", "Figura en el registro MiCA con España entre sus países de servicio", f'{esc(e["l"])} figura en el registro MiCA de ESMA con autorización vigente y España entre sus países de servicio. Datos del registro ESMA a {esc(fmt(M["date"]))}.', f'<p style="margin-top:.5em">{esc(brand_caveat["note"])}</p>')
+        meta_d = "Figura en el registro MiCA con España entre sus países. ESMA anota su web como no operativa."
     dup = ncount[e["n"].lower()] > 1
     tag = (f" ({hs})" if nhcount[(e["n"].lower(), e["h"])] == 1 else f" ({hs}, LEI …{(e['lei'] or e['slug'])[-4:]})") if dup else ""
     n1 = tn1(e["n"])   # nombres comerciales de ESMA separados por «|»: el título usa solo el primero
@@ -412,7 +425,7 @@ for e in E:
     ctyh = "Países notificados (antes de la retirada)" if not act else ("Solo en su país de origen" if e.get("homeOnly") else "Países donde puede operar")
     body = f'''<div class="wrap narrow"><nav class="crumbs" aria-label="Migas"><a href="../">Inicio</a><span>/</span><a href="../pais/{cslug(e["h"])}.html">{esc(hs)}</a><span>/</span><span>{esc(e["n"])}</span></nav>
 <section class="phead card"{f' style="--brand:{bc}"' if bc else ""}>{elogo(e, "lg", "../", True)}<div><h1>{esc(e["n"])}</h1><p class="muted">{esc(e["l"])}{f' · marcas: {esc(", ".join(e["brands"]))}' if e["brands"] else ""}</p>
-<div class="pills">{esb(e)}{kb(e)}</div></div></section>
+<div class="pills">{(f'<span class="pill ok">{ICON["check"]}España entre sus países de servicio</span><span class="pill pend">{ICON["clock"]}Web no operativa según ESMA</span>' if brand_caveat and e["es"] else esb(e))}{kb(e)}</div></div></section>
 {vd}
 {resumen(e)}
 <dl class="facts"><div><dt>País de origen</dt><dd>{esc(hs)}</dd></div><div><dt>{"Autorización hasta" if not act else ("Empieza el" if e.get("pending") else "En el registro desde")}</dt><dd>{esc(fmt(e["end"])) if not act else since}</dd></div><div><dt>Servicios MiCA</dt><dd>{len(e["s"])}</dd></div><div><dt>Países donde opera</dt><dd>{0 if not act else len(e["cs"])}</dd></div></dl>
@@ -665,20 +678,32 @@ for b in B:
         desc = [f'No: {bn} no figura en el registro MiCA de ESMA a {dt}. Qué significa para usuarios en España y cómo comprobarlo.',
                 f'No: {bn} no figura en el registro MiCA de ESMA a {dt}. Qué significa para usuarios en España.',
                 f'No: {bn} no figura en el registro MiCA de ESMA a {dt}.']
+    caveat = web_not_operational(b)
+    if caveat and st == "ok":
+        e0 = next(x for x in ents if x["es"])
+        ver = ("v-neu", f"{nm} figura en el registro MiCA")
+        vtxt = f'Su sociedad <b>{esc(e0["l"])}</b> ({esc(C.get(e0["h"], e0["h"]))}) figura en el registro MiCA de ESMA con autorización vigente y {"España como país de origen" if e0["h"] == "ES" else "España entre sus países de servicio"}.'
+        a1 = f'Según el registro MiCA de ESMA a {dt}, la sociedad de {bn}, {e0["l"]} ({C.get(e0["h"], e0["h"])}), figura con autorización vigente y España entre sus países de servicio. ESMA anota su web como todavía no operativa («not yet operational»); no consta que {bn} ya preste servicio en España.'
+        desc = [f'{bn}: {e0["l"]} figura en el registro MiCA de ESMA con España entre sus países. ESMA anota su web como no operativa. Datos a {dt}.',
+                f'{bn} figura en el registro MiCA de ESMA ({e0["l"]}) con España notificada. Web no operativa según ESMA. Datos a {dt}.',
+                f'{bn} figura en el registro MiCA de ESMA. Datos a {dt}.']
     warn = "".join(f'<p class="pill no">En la lista de entidades no conformes de ESMA: {esc(w["l"])} ({esc(w["a"])})</p>' for w in b["warn"])
     qas = [(f"¿Está {bn} autorizado en España?", a1),
            ("¿Qué es la licencia MiCA?", "MiCA es el Reglamento (UE) 2023/1114. Desde el fin del periodo transitorio en España (1 de julio de 2026), para prestar servicios de criptoactivos a residentes en España hay que figurar en el registro MiCA con autorización vigente y España notificada, ya sea con autorización CASP (art. 59) o mediante notificación de una entidad financiera ya supervisada (art. 60).")]
     if ents:
         e0q = next((x for x in ents if x["es"]), ents[0])
-        qas.append((f"¿Qué sociedad presta el servicio de {bn}?", f'{e0q["l"]}, con sede en {C.get(e0q["h"], e0q["h"])} y supervisada por {e0q["a"]}.' + (f' Tiene España entre {len(e0q["cs"])} países notificados.' if e0q["es"] else "")))
+        qas.append((f'{"¿Qué sociedad figura en el registro para " + bn + "?" if caveat else "¿Qué sociedad presta el servicio de " + bn + "?"}', f'{e0q["l"]}, con sede en {C.get(e0q["h"], e0q["h"])} y supervisada por {e0q["a"]}.' + (f' Tiene España entre {len(e0q["cs"])} países notificados.' if e0q["es"] else "")))
     qas.append((f"¿Cómo compruebo si {bn} está autorizado?", f"Busca el nombre jurídico de la sociedad que te presta el servicio (aparece en los términos legales de la app) en el registro MiCA de ESMA y en el listado de la CNMV, y comprueba que la autorización siga vigente y que España figure entre sus países. Este buscador lo hace por ti con datos a {dt}."))
     if st == "ok":
-        qas.insert(1, (f"¿Es legal {bn} en España?", f'Sí. {bn} puede prestar servicios de criptoactivos en España: su sociedad {e0["l"]} figura en el registro MiCA de ESMA a {dt} con autorización vigente y {"España como país de origen" if e0["h"] == "ES" else "España entre sus países notificados"}.'))
+        if caveat:
+            qas.insert(1, (f"¿Es legal {bn} en España?", f'El registro MiCA de ESMA a {dt} incluye a {e0["l"]} con autorización vigente y {"España como país de origen" if e0["h"] == "ES" else "España entre sus países notificados"}. ESMA anota su web como todavía no operativa («not yet operational»), así que no consta que {bn} ya preste servicio en España.'))
+        else:
+            qas.insert(1, (f"¿Es legal {bn} en España?", f'Sí. {bn} puede prestar servicios de criptoactivos en España: su sociedad {e0["l"]} figura en el registro MiCA de ESMA a {dt} con autorización vigente y {"España como país de origen" if e0["h"] == "ES" else "España entre sus países notificados"}.'))
     if ents:
         e0c = next((x for x in ents if x["es"]), ents[0]); hc = C.get(e0c["h"], e0c["h"])
         if not e0c.get("active", True) or e0c.get("pending"): pass
         elif e0c["h"] == "ES": qas.append((f"¿Está {bn} registrado en la CNMV?", f'Sí. {e0c["l"]} tiene su sede en España y figura en el registro MiCA de ESMA a {dt} con supervisor: {e0c["a"]}.'))
-        elif e0c["es"]: qas.append((f"¿Necesita {bn} una licencia de la CNMV?", f'No una aparte. {e0c["l"]} está autorizada en {hc} ({e0c["a"]}) y España figura entre sus países notificados: una autorización MiCA vale en toda la UE y se extiende a otros países mediante notificación (pasaporte europeo). La CNMV publica en su web un listado de proveedores que incluye también a los que operan en España desde otro país.'))
+        elif e0c["es"]: qas.append((f"¿Necesita {bn} una licencia de la CNMV?", f'No una aparte. {e0c["l"]} está autorizada en {hc} ({e0c["a"]}) y España figura entre sus países notificados: una autorización MiCA vale en toda la UE y se extiende a otros países mediante notificación (pasaporte europeo). La CNMV publica en su web un listado de proveedores que incluye también a los que operan en España desde otro país.' + (f' ESMA anota la web de {e0c["l"]} como todavía no operativa («not yet operational»).' if caveat else "")))
         else: qas.append((f"¿Está {bn} registrado en la CNMV?", f'No consta para España. {e0c["l"]} está autorizada en {hc} ({e0c["a"]}), pero España no figura entre sus países notificados en el registro de ESMA a {dt}.'))
     elif st == "nofig":
         qas.append((f"¿Está {bn} registrado en la CNMV?", f"No consta. A {dt}, ninguna sociedad de {bn} figura en el registro MiCA de ESMA, que recoge a todos los proveedores autorizados en la UE, también a los autorizados por la CNMV."))
@@ -689,13 +714,16 @@ for b in B:
     faqh = "".join(f'<details class="faq"{" open" if i==0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i,(q,a) in enumerate(qas))
     bc = bcolor(b)
     pills = bstatus(b, True)
+    if caveat and st == "ok":
+        pills = f'<span class="pill ok">{ICON["check"]}España entre sus países de servicio</span><span class="pill pend">{ICON["clock"]}Web no operativa según ESMA</span>'
     if ents:
         e0k = next((x for x in ents if x["es"]), ents[0]); pills += kb(e0k)
-    entl = "".join(f'<a class="rc" href="../p/{x["slug"]}.html"><span class="rc-v {"ok" if x["es"] else "no"}" aria-hidden="true"></span>{elogo(x, "md", "../")}<div class="b"><h3>{esc(x["l"])}</h3><div class="sub">{esc(C.get(x["h"], x["h"]))} · {esc(x["a"])}</div><div class="pills">{esb(x)}{kb(x)}</div></div><span class="go" aria-hidden="true">→</span></a>' for x in ents)
+    ent_pill = (lambda x: f'<span class="pill ok">{ICON["check"]}España entre sus países de servicio</span>' if caveat and x["es"] else esb(x))
+    entl = "".join(f'<a class="rc" href="../p/{x["slug"]}.html"><span class="rc-v {"ok" if x["es"] else "no"}" aria-hidden="true"></span>{elogo(x, "md", "../")}<div class="b"><h3>{esc(x["l"])}</h3><div class="sub">{esc(C.get(x["h"], x["h"]))} · {esc(x["a"])}</div><div class="pills">{ent_pill(x)}{kb(x)}</div></div><span class="go" aria-hidden="true">→</span></a>' for x in ents)
     body = f"""<div class="wrap narrow"><nav class="crumbs" aria-label="Migas"><a href="../">Inicio</a><span>/</span><a href="../marcas.html">Marcas</a><span>/</span><span>{nm}</span></nav>
 <section class="phead card"{f' style="--brand:{bc}"' if bc else ""}>{blogo(b, "lg", "../", True)}<div><p class="eyebrow">{esc(CATN.get(b["cat"], b["cat"]))} · registro ESMA a {esc(dt)}{f' · revisado el <time datetime="{esc(edm["rev"])}">{esc(fmt(edm["rev"]))}</time>' if edm else ""}</p><h1>¿Está {nm} autorizado en España?</h1>
 <div class="pills">{pills}</div></div></section>
-{verdict(ver[0], ver[1], vtxt, (('<p class="muted" style="margin-top:.5em">'+esc(b["note"])+'</p>') if b["note"] else "") + warn)}
+{verdict(ver[0], ver[1], vtxt, ((('<p style="margin-top:.5em">' if caveat else '<p class="muted" style="margin-top:.5em">')+esc(b["note"])+'</p>') if b["note"] else "") + warn)}
 {(notice + chr(10)) if (notice := brand_notice(b["slug"])) else ""}{edh}
 {('<section class="card"><h2>Sociedades en el registro <span class="n">'+str(len(ents))+'</span></h2><div class="ent-list">' + entl + '</div></section>') if ents else ''}
 <section class="card"><h2>Preguntas frecuentes</h2>{faqh}<p class="muted" style="margin-top:14px">Más contexto en la <a href="../guia-mica.html">guía MiCA para España</a> y en la <a href="../proveedores.html">lista completa de proveedores</a>.</p></section>

@@ -99,8 +99,12 @@ class BrandMatchTests(unittest.TestCase):
         build_data = json.loads((ROOT / "data/build.json").read_text(encoding="utf-8"))
         ents = [dict(e, brands=[]) for e in build_data["ents"]]
         self.assertEqual(brands_match.validate_brands_schema(brands_cfg), [])
-        _, unresolved, _ = brands_match.resolve_brands(brands_cfg, ents)
+        brands, unresolved, unlinked = brands_match.resolve_brands(brands_cfg, ents)
         self.assertEqual(unresolved, [], "\n".join(brands_match.format_unresolved(unresolved)))
+        bitget = next(b for b in brands if b["b"] == "Bitget")
+        self.assertEqual(bitget["e"], ["bitget-eu-gmbh"])
+        self.assertEqual(bitget["status"], "ok")
+        self.assertNotIn("Bitget", [u["brand"] for u in unlinked])
 
     def test_refresh_uses_brands_match_and_no_raw_byl_drop(self):
         src = (ROOT / "scripts/refresh.py").read_text(encoding="utf-8")

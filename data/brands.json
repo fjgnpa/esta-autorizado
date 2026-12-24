@@ -251,9 +251,18 @@
   {
    "brand": "Bitget",
    "category": "exchange",
-   "legalNames": [],
-   "source": "Búsqueda en ESMA CASPS.csv sin coincidencia",
-   "note": ""
+   "legalNames": [
+    "Bitget EU GmbH"
+   ],
+   "leis": [
+    "529900K171H9MPC51120"
+   ],
+   "source": "ESMA CASPS.csv 22/12/2026: ae_commercial_name «Bitget EU», revisada a mano",
+   "note": "Bitget EU GmbH figura en el registro MiCA de ESMA con España entre sus países de servicio. ESMA anota su web como www.bitget-eu.com (not yet operational), es decir, todavía no operativa; no consta que Bitget ya preste servicio en España.",
+   "aliases": [
+    "bitget.com",
+    "bitget eu"
+   ]
   },
   {
    "brand": "MEXC",
