@@ -616,10 +616,14 @@ def editorial(b, ents):
     note = x.get("note")
     checks = "".join(f"<li>{esc(t)}{cite(x.get('checkSrc') or []) if i == 0 else ''}</li>" for i, t in enumerate(x.get("check") or []))
     checks += f'<li>Si una web o un intermediario te ofrece la marca con otro nombre, búscalo en las <a href="{CNMV_WARN}" {EXT}>advertencias de la CNMV sobre entidades no autorizadas</a> («chiringuitos»).</li>'
+    # las citas del párrafo de contrato y de la nota se numeran aquí, después de las comprobaciones (mismo orden de numeración que antes) y ANTES de montar la lista de fuentes,
+    # para que cada cita #f-<marca>-<n> tenga su <li id>; si no, las fuentes citadas solo ahí quedaban fuera de la lista
+    con_h = f'<p class="ed-p">{esc(con["t"])}{cite(con.get("src") or [])}</p>' if con.get("t") else ""
+    note_h = f'<p class="ed-note">{esc(note["t"])}{cite(note.get("src") or [])}</p>' if note else ""
     srcs = "".join(f'<li id="f-{b["slug"]}-{n}"><a href="{esc(src[i]["u"])}" {EXT}>{esc(src[i]["t"])}</a> <span class="muted">· {EDK.get(src[i].get("k"), "consultado el")} {esc(fmt(src[i]["d"]))}</span></li>' for n, i in enumerate(order, 1))
     h = f"""<section class="ed card" aria-labelledby="ed-{b["slug"]}"><div class="ed-h"><span class="ed-ic">{ICON["shield"]}</span><div><p class="kick">Ficha editorial · revisada el <time datetime="{esc(rev)}">{esc(fmt(rev))}</time></p><h2 id="ed-{b["slug"]}">{esc(b["b"])} en España: quién presta el servicio</h2></div></div>
 <dl class="ed-g"><div><dt>Sociedad para la UE y España</dt><dd>{f_ent}</dd></div><div><dt>Supervisor de origen</dt><dd>{f_sup}</dd></div><div><dt>Estado MiCA</dt><dd>{f_st}</dd></div><div><dt>Listado de la CNMV</dt><dd>{f_cn}</dd></div></dl>
-{f'<p class="ed-p">{esc(con["t"])}{cite(con.get("src") or [])}</p>' if con.get("t") else ""}{f'<p class="ed-note">{esc(note["t"])}{cite(note.get("src") or [])}</p>' if note else ""}
+{con_h}{note_h}
 <div class="ed-chk"><h3>{ICON["search"]}Qué comprobar si usas {esc(b["b"])} desde España</h3><ul>{checks}</ul><p class="ed-cta"><a class="btn btn-ghost" href="{CNMV_WARN}" {EXT}>Advertencias de la CNMV (chiringuitos){ICON["ext"]}</a> <a class="btn btn-ghost" href="{CNMV_PDF}" {EXT}>Listado de proveedores de la CNMV{ICON["ext"]}</a></p></div>
 <details class="ed-src" open><summary>Fuentes <span class="n">{len(order)}</span></summary><ol>{srcs}</ol></details>
 <p class="ed-disc">Información objetiva sobre el registro, no asesoramiento de inversión ni recomendación de ninguna plataforma. Si un dato no se ha podido comprobar en una fuente oficial o en la propia empresa, no aparece.</p></section>"""
