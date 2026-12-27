@@ -55,3 +55,43 @@ Las cuatro frases de la pastilla de España viven solo en `scripts/status_text.p
 ## Open Graph y FAQ
 - Cada página lleva `og:*` y `twitter:card summary_large_image` con `https://registromica.es/assets/og.png` (1200×630). La imagen se regenera en cada build con las tres cifras actuales (`scripts/og.py`; `tests/test_og.py`).
 - Las páginas de marca llevan «Preguntas frecuentes» con `<details class="faq">` y su JSON-LD `FAQPage`; las respuestas deben coincidir con el veredicto visible.
+
+## Reglas anti-slop (revisión de diseño)
+Adaptadas de la skill `ui-design-anti-slop-review`. La moderación gana a la decoración: superficies neutras, patrones conocidos, datos reales y lenguaje llano; después se revisa la pantalla renderizada y se borra lo que no se gana su sitio.
+
+**Maquetación y estabilidad**
+- Ancho: `.wrap` (1160 px) en portada y `/marcas`; `.wrap.narrow` (860 px) en fichas, marcas, países y páginas de lectura. No mezclar anchos dentro de un mismo tipo de página. Todo se alinea al borde izquierdo del contenedor.
+- Menos bordes y nunca cajas dentro de cajas. Nada de franjas gruesas de color a la izquierda: el aviso editorial (`.ed-note`) lleva borde completo fino.
+- Sin saltos de maquetación: las imágenes llevan `width`/`height`; el buscador y sus sugerencias no deben desplazar el contenido.
+
+**Color, medios e iconos**
+- Color solo con significado. Superficies neutras; verde, rojo y ámbar solo para el estado MiCA y los avisos.
+- Cero degradados, resplandores ni fondos «aurora». Las únicas funciones `gradient()` admitidas son máscaras de desvanecido (bordes del carrusel de marcas), que no pintan color.
+- Sin puntos verdes decorativos ni falsos indicadores «en directo»: el registro se actualiza por instantáneas, no en tiempo real. La fecha va como texto llano («Registro ESMA · actualizado dd/mm/aaaa»).
+- Sin emojis como iconos ni `✨`; los iconos son SVG monocromos del propio sitio.
+
+**Pastillas: el veredicto sí, lo redundante no**
+- Se conservan porque son el veredicto que se lee en 3 segundos: las pastillas de la cabecera de marca y ficha (estado en España y tipo de autorización), el bloque `.verdict`, las pastillas de los resultados del buscador y la leyenda de la metodología.
+- En los listados, el estado va como texto con icono (`.st`), sin fondo de pastilla.
+- Un estado normal o vacío no lleva pastilla: en el historial, «+0» y «−0» se muestran como texto neutro (`.d0`); solo las altas y bajas reales llevan pastilla.
+
+**Tipografía y datos**
+- Escala de 4 tamaños en variables CSS: `--fs-s` 13 px (metadatos, pastillas, pie), `--fs-b` 16 px (texto, navegación, formularios), `--fs-l` 20 px (subtítulos y cifras secundarias) y `--fs-xl` 32 px (titulares y cifras principales). Única excepción: `--fs-logo`, las iniciales de un logotipo, proporcionales al mosaico. No añadir tamaños sueltos.
+- Sin antetítulos en mayúsculas sobre los titulares. Los antetítulos (`.eyebrow`) y rótulos de sección (`.kick`) son texto pequeño normal, sin caja ni mayúsculas.
+- Sin caracteres raros (`¶`, `§`). Fechas visibles siempre en dd/mm/aaaa. `font-variant-numeric: tabular-nums` en cifras y columnas numéricas (`.stats dd`, `.facts dd`, `.tl-figs dd`, fechas del historial, contadores).
+
+**Texto y honestidad**
+- Texto llano y funcional, sin coletillas de marketing ni texto de ayuda redundante. Botones con verbo + objeto («Suscribirme», «Ver las 114 marcas»). Ninguna cifra que no salga del registro.
+
+**Componentes**
+- Un solo botón primario por vista; el resto, `btn-ghost`. Fila o tarjeta entera clicable con hover sutil. Sin modales.
+
+## Bucle obligatorio antes de un PR de interfaz («Critícalo y borra más»)
+Antes de abrir cualquier PR que toque diseño, generar el sitio, renderizar en navegador la muestra (portada, `/marcas`, `marca/bitget`, `marca/binance`, `marca/okx`, una ficha `p/`, `cambios.html`) a 1280 px y 390 px, en claro y oscuro, y pasar cinco veces:
+1. **Borrado:** fuera banners, bloques decorativos, antetítulos y texto de ayuda redundante.
+2. **Color e iconos:** fuera colores sin significado, degradados, resplandores, emojis, `✨`, puntos verdes falsos y pastillas en estados normales.
+3. **Jerarquía y componentes:** como mucho un botón primario por vista, mismos controles para las mismas acciones, ningún modal anidado.
+4. **Texto y datos:** cada botón nombra su acción, sin coletillas de marketing, sin cifras inventadas, fechas y números en un solo formato.
+5. **Maquetación e interacción:** mismo borde izquierdo, ancho coherente por tipo de página, sin bordes anidados, hover en filas clicables y sin saltos de maquetación.
+
+Después, la comprobación `verify-registromica`. El PR lo revisa el propietario; nada de diseño se fusiona sin su OK.
