@@ -119,6 +119,10 @@ def esb(e):
     if s == "ret": return f'<span class="pill no">{ICON["x"]}{RETIRADA}{(" · " + esc(fmt(e["end"]))) if e.get("end") else ""}</span>'
     if s == "pend": return f'<span class="pill pend">{ICON["clock"]}{EMPIEZA} {esc(fmt(e["d"]))}</span>'
     return f'<span class="pill {"ok" if e["es"] else "no"}">{ICON["check"] if e["es"] else ICON["x"]}{PUEDE if e["es"] else NO_NOTIF}</span>'
+def delta(n, cls, sign, label):
+    """Cambio del historial: pastilla solo si hay altas o bajas; un 0 va como texto neutro."""
+    if not n: return f'<span class="d0">{sign}0<span class="sr"> {label}</span></span>'
+    return f'<span class="pill {cls} sm">{sign}{n}<span class="sr"> {label}</span></span>'
 def kb(e): c, t, a = kind(e); return f'<span class="pill {c}" title="{esc(e["why"])}">{t}<em>{a}</em></span>'
 BST = {"ok": ("ok", "check", PUEDE, PUEDE),
        "sin": ("no", "minus", NO_NOTIF, "Sin España notificada"),
@@ -253,9 +257,9 @@ def ret_block():
     if not RET: return ""
     cards = "".join(f'<a class="bc" href="p/{e["slug"]}.html" data-st="ret">{elogo(e, "md")}<span class="bc-t"><b>{esc(e["n"])}</b><small>{esc(C.get(e["h"], e["h"]))} · desde {esc(fmt(e["end"]))}</small><span class="st no">{ICON["x"]}{RETIRADA}</span></span></a>' for e in sorted(RET, key=lambda x: x["end"], reverse=True))
     return f'<section class="sec"><div class="sec-h"><div><span class="kick kick-no">Atención</span><h2>Autorizaciones retiradas</h2><p class="muted">Siguen en el archivo de ESMA, pero con fecha de fin: ya no pueden operar con esa autorización.</p></div></div><div class="grid chg">{cards}</div></section>'
-home = f'''<section class="hero"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
-<p class="eyebrow"><span class="live"></span>Registro ESMA · actualizado {esc(fmt(M["date"]))}</p>
-<h1>¿Tu exchange está <span class="grad">autorizado</span> en España?</h1>
+home = f'''<section class="hero"><div class="wrap">
+<p class="upd muted">Registro ESMA · actualizado {esc(fmt(M["date"]))}</p>
+<h1>¿Tu exchange está autorizado en España?</h1>
 <p class="lede">Comprueba en segundos si una plataforma cripto tiene licencia MiCA, quién está detrás y si puede operar legalmente aquí.</p>
 <form class="search" id="buscar" role="search" action="./" method="get"><div class="s-box"><span class="s-ic">{ICON["search"]}</span>
 <label class="sr" for="q">Buscar marca o sociedad</label>
@@ -479,7 +483,7 @@ def nota(c):
             + (f'<dl class="tl-figs">{figs}</dl>' if figs else "") + "".join(f"<p>{nlinks(x)}</p>" for x in n.get("p", []))
             + (f'<p class="tl-foot">{nlinks(n["foot"])}</p>' if n.get("foot") else "") + "</section>")
 tl = "".join(f'''<li class="tl-i"><span class="tl-dot" aria-hidden="true"></span><div class="card"><div class="tl-h"><time datetime="{esc(c["to"])}">{esc(fmt(c["to"]))}</time><span class="muted">desde {esc(fmt(c["from"]))} · total {c["total"]}</span>
-<span class="delta"><span class="pill ok sm">+{len(c["added"])}<span class="sr"> altas</span></span><span class="pill no sm">−{len(c["removed"])}<span class="sr"> bajas</span></span></span></div>
+<span class="delta">{delta(len(c["added"]), "ok", "+", "altas")}{delta(len(c["removed"]), "no", "−", "bajas")}</span></div>
 {nota(c)}{('<h3>Altas</h3><ul class="ent">'+"".join(li(x[0], x[3], ' <span class="pill ok sm">España</span>' if x[2] else "") for x in c["added"])+'</ul>') if c["added"] else ""}
 {('<h3>Bajas</h3><ul class="ent">'+"".join(li(x[0], x[2] if len(x) > 2 else None) for x in c["removed"])+'</ul>') if c["removed"] else ""}
 {('<h3>Cambio de acceso a España</h3><ul class="ent">'+"".join(li(x[0], x[2], f'<span class="pill {"ok" if x[1] else "no"} sm">{"Añade España" if x[1] else ("Retirada" if (bySlug.get(x[2]) or {}).get("active", True) is False else "Retira España")}</span>') for x in c["es"])+'</ul>') if c["es"] else ""}
