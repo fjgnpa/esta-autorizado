@@ -99,6 +99,7 @@ a{color:var(--acc2);text-underline-offset:3px;text-decoration-thickness:1px}a:ho
 /* ---------- sections, cards ---------- */
 .sec{margin:72px 0}.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}.sec-h h2{font-size:var(--fs-l);font-weight:780;margin:0}.sec-h p{margin:.25em 0 0;font-size:var(--fs-b)}
 .sec-h a{font-weight:620;font-size:var(--fs-b);text-decoration:none}.sec-h a:hover{text-decoration:underline}
+.sec-h h2 .n{font-size:var(--fs-s);font-weight:650;color:var(--tx3)}
 .kick{display:block;font-size:var(--fs-s);font-weight:650;color:var(--tx3);margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .bc{position:relative;display:flex;gap:13px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--tx)!important;transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s;box-shadow:var(--sh1)}
